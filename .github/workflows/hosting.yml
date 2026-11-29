@@ -1,0 +1,88 @@
+name: School Firebase Hosting
+on:
+  workflow_dispatch:
+    inputs:
+      operation:
+        type: choice
+        description: Restore current release or verify a preview
+        required: true
+        options: [import, preview]
+  push:
+    branches: [main]
+    paths: ['public/**', 'firebase.json']
+permissions:
+  contents: read
+concurrency:
+  group: school-firebase-hosting
+  cancel-in-progress: false
+jobs:
+  restore:
+    if: github.event_name == 'workflow_dispatch' && inputs.operation == 'import' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      id-token: write
+    steps:
+      - uses: actions/checkout@v4
+      - name: Authenticate for the school site
+        id: auth
+        uses: google-github-actions/auth@v2
+        with:
+          workload_identity_provider: projects/593201780780/locations/global/workloadIdentityPools/school-github/providers/github-main
+          service_account: school-hosting-deploy@the-one-school-system-zafarwal.iam.gserviceaccount.com
+          token_format: access_token
+      - name: Recover and verify the published files
+        env:
+          HOSTING_TOKEN: ${{ steps.auth.outputs.access_token }}
+        run: python3 tools/import-hosting.py
+      - name: Save the verified snapshot
+        run: |
+          git config user.name github-actions[bot]
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add --all -- public firebase.json hosting-baseline.json
+          if ! git diff --cached --quiet; then
+            git commit -m 'Import verified school Hosting release'
+            git push origin HEAD:main
+          fi
+  publish:
+    if: github.ref == 'refs/heads/main' && (github.event_name == 'push' || inputs.operation == 'preview')
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify complete source and school target
+        run: |
+          python3 - <<'PY'
+          import json, pathlib
+          p = pathlib.Path
+          baseline = json.loads(p('hosting-baseline.json').read_text())
+          hosting = json.loads(p('firebase.json').read_text())['hosting']
+          assert hosting['site'] == 'the-one-school-system-zafarwal' and hosting['public'] == 'public'
+          assert baseline['files'] and all((p('public') / f).is_file() for f in baseline['files'])
+          PY
+      - uses: google-github-actions/auth@v2
+        with:
+          workload_identity_provider: projects/593201780780/locations/global/workloadIdentityPools/school-github/providers/github-main
+          service_account: school-hosting-deploy@the-one-school-system-zafarwal.iam.gserviceaccount.com
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Deploy to a temporary preview
+        run: npx --yes firebase-tools@15.22.1 hosting:channel:deploy "check-${GITHUB_SHA:0:12}" --expires 1d --project the-one-school-system-zafarwal --non-interactive
+      - name: Verify homepage and portals on preview
+        run: |
+          npx --yes firebase-tools@15.22.1 hosting:channel:list --json --project the-one-school-system-zafarwal > "$RUNNER_TEMP/channels.json"
+          python3 - <<'PY'
+          import json, os, pathlib, urllib.request
+          channels = json.loads((pathlib.Path(os.environ['RUNNER_TEMP'])/'channels.json').read_text())['result']['channels']
+          channel = 'check-' + os.environ['GITHUB_SHA'][:12]
+          url = next(x['url'] for x in channels if x['name'].endswith('/channels/' + channel))
+          for route, marker in [('/', 'THE ONE SCHOOL SYSTEM'), ('/auth/', 'Owner Login'), ('/visitor/', 'Visitor Portal')]:
+              with urllib.request.urlopen(url + route, timeout=40) as r:
+                  assert marker.lower() in r.read().decode().lower(), route
+          PY
+      - name: Promote tested preview to live
+        if: github.event_name == 'push'
+        run: npx --yes firebase-tools@15.22.1 hosting:clone "the-one-school-system-zafarwal:check-${GITHUB_SHA:0:12}" the-one-school-system-zafarwal:live --project the-one-school-system-zafarwal --non-interactive
