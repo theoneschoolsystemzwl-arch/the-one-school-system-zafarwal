@@ -1,0 +1,361 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#06140f" />
+  <meta name="color-scheme" content="dark" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <meta name="description" content="The One School System Zafarwal — secure school management, admissions, parent and teacher portals." />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="TOSS Zafarwal" />
+  <title>The One School System Zafarwal · Anjum-6.13</title>
+  <link rel="icon" type="image/png" href="/assets/toss-mark.png" />
+  <link rel="apple-touch-icon" href="/assets/toss-icon-192.png" />
+  <link rel="manifest" href="/manifest.webmanifest" />
+  <link rel="stylesheet" href="/styles.css" />
+  <style>
+    :root{--bg:#03100c;--surface:#0a1c16;--surface2:#102b20;--gold:#f6c53a;--text:#f1f7f2;--muted:#9bb4a8;--line:rgba(255,255,255,.13);--green:#20c878;--purple:#7d32a8}
+    *{box-sizing:border-box}html,body{margin:0;min-height:100%;font-family:Inter,Arial,"Segoe UI",sans-serif;-webkit-text-size-adjust:100%;text-size-adjust:100%;overflow-x:hidden}body{background:var(--bg);color:var(--text)}a{text-decoration:none;color:inherit}.public-static{min-height:100vh;background:#03100c}
+    .announcement{min-height:25px;padding:5px 5vw;display:grid;grid-template-columns:1fr auto 1fr;gap:28px;align-items:center;background:#010806;border-bottom:1px solid rgba(246,197,58,.18);font-size:10px;color:#dce8e2}.announcement span:first-child{text-align:right}.announcement strong{text-align:center;color:#fff}.announcement span:last-child{text-align:left}
+    .site-nav{min-height:62px;padding:7px 5vw;display:flex;align-items:center;justify-content:space-between;gap:20px;position:sticky;top:0;z-index:40;background:rgba(2,10,8,.98);border-bottom:1px solid rgba(246,197,58,.2);backdrop-filter:blur(14px)}
+    .site-brand{display:flex;align-items:center;gap:11px;min-width:190px}.site-brand img{width:44px;height:44px;object-fit:contain}.brand-copy strong{display:block;font-size:15px;letter-spacing:.04em}.brand-copy small{display:block;margin-top:3px;font-size:10px;letter-spacing:.28em;color:#9ab1a6}
+    .nav-links{display:flex;align-items:center;justify-content:flex-end;gap:9px;flex-wrap:wrap}.nav-links>a,.portal-group>a{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:34px;padding:8px 12px;border-radius:9px;font-size:11px;font-weight:800;color:#a9bbb2;border:1px solid transparent;white-space:nowrap}.nav-links>a:hover{color:#fff;background:rgba(255,255,255,.05)}.nav-links .visitor{background:var(--gold);color:#161100;box-shadow:0 8px 18px rgba(246,197,58,.15)}.nav-links .app-link{background:#0e7047;color:#fff;border-color:#28be7a}.portal-group{display:flex;gap:6px}.portal-group>a{color:#28342f;border-color:rgba(255,255,255,.22);background:#f7f0df}.portal-group .admin{background:#e7f1ff}.portal-group .teacher{background:#f0dfff}.portal-group .parent{background:#e3f7ec}
+    .micro-icon{width:20px;height:20px;display:inline-grid;place-items:center;font-size:14px;line-height:1;font-family:"Segoe UI Emoji","Apple Color Emoji",sans-serif}.nav-label{display:inline}.hero{position:relative;overflow:hidden;height:var(--hero-web-height,320px);min-height:280px;max-height:380px;padding:22px 5vw;display:grid;grid-template-columns:minmax(0,1.18fr) minmax(270px,.82fr);gap:32px;align-items:center;background:linear-gradient(120deg,#03100c 0%,#061912 48%,#103f27 100%)}.hero:before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.025) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.025) 1px,transparent 1px);background-size:45px 45px}.hero:after{content:"";position:absolute;width:360px;height:360px;right:18%;top:-235px;border-radius:50%;background:#247bd8;filter:blur(28px);opacity:.48}.hero-glow{position:absolute;width:220px;height:220px;left:-95px;bottom:-135px;border-radius:50%;background:#7e2fac;filter:blur(16px);opacity:.62}
+    .hero-copy,.hero-visual{position:relative;z-index:2;min-width:0}.hero-copy{display:flex;flex-direction:column;justify-content:center;height:100%}.eyebrow{display:inline-flex;align-items:center;align-self:flex-start;gap:8px;padding:7px 12px;border:1px solid rgba(83,208,255,.3);border-radius:999px;background:rgba(23,75,85,.28);color:#eefcff;font-size:10px;font-weight:900;letter-spacing:.1em;text-transform:uppercase}.hero h1{display:block;width:100%;margin:4px 0 8px;max-width:780px;font-family:"Noto Nastaliq Urdu","Jameel Noori Nastaleeq","Noto Sans Arabic",serif;font-size:clamp(30px,3vw,43px);line-height:1.72;font-weight:600;color:#f2f7f2;direction:rtl;text-align:center;unicode-bidi:plaintext;white-space:normal;word-break:normal;overflow-wrap:normal;overflow:visible;font-variant-ligatures:common-ligatures contextual;font-feature-settings:"liga" 1,"calt" 1,"kern" 1}.hero-copy>p{display:none}.hero-copy .urdu-detail{display:none}.hero-actions{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin-top:8px}.hero-actions a{display:inline-flex;align-items:center;justify-content:center;min-height:40px;padding:9px 15px;border-radius:10px;font-size:11px;font-weight:900}.apply-button{background:var(--gold);color:#1a1400;box-shadow:0 10px 24px rgba(246,197,58,.2)}.download-button{background:#0d7148;color:#fff;border:1px solid #2bd083}.contact-strip{display:none}.contact-strip a{display:inline-flex;align-items:center;gap:6px}
+    .hero-visual{height:100%;min-height:0;display:grid;place-items:center}.logo-stage{width:min(390px,100%);height:calc(100% - 16px);min-height:220px;max-height:300px;padding:16px 22px;border:1px solid rgba(255,255,255,.18);border-radius:22px;background:linear-gradient(145deg,rgba(10,49,35,.94),rgba(6,27,20,.9));box-shadow:0 22px 58px rgba(0,0,0,.26);display:flex;flex-direction:column;align-items:center;justify-content:center;overflow:hidden}.logo-stage img{width:min(150px,48%);max-height:58%;height:auto;object-fit:contain;filter:drop-shadow(0 12px 22px rgba(0,0,0,.28))}.logo-stage strong{margin-top:8px;font-size:13px;letter-spacing:.05em;text-align:center}.logo-stage small{margin-top:3px;font-size:9px;letter-spacing:.18em;color:#7ce0ad}.floating{position:absolute;display:flex;align-items:center;gap:7px;padding:8px 10px;border-radius:12px;border:1px solid rgba(255,255,255,.2);background:rgba(3,18,13,.9);box-shadow:0 14px 32px rgba(0,0,0,.24);backdrop-filter:blur(12px)}.floating strong,.floating span{display:block}.floating strong{font-size:12px}.floating span{margin-top:3px;font-size:9px;color:#91a99e}.float-admission{left:-8px;top:18px}.float-parent{right:-8px;bottom:18px}.check{width:18px;height:18px;border-radius:50%;display:grid;place-items:center;border:2px solid var(--green);color:var(--green);font-size:9px}
+    .cta-strip{position:relative;z-index:5;margin:12px auto 0;max-width:1020px;padding:0 18px;display:grid;grid-template-columns:1fr 1fr;gap:12px}.cta-card{padding:17px 19px;border-radius:14px;border:1px solid #d6ad20;background:linear-gradient(135deg,#214c2e,#8a6d15);box-shadow:0 18px 44px rgba(0,0,0,.24)}.cta-card strong{display:block;font-size:17px;color:#fff}.cta-card span{display:block;margin-top:6px;font-size:12px;color:#f3f4e9}.cta-card:hover{transform:translateY(-2px)}
+    .content-section{max-width:1240px;margin:0 auto;padding:38px 5vw 16px}.content-section h2{font-size:38px;margin:0 0 12px}.content-section .lead{max-width:900px;color:#93aa9e;line-height:1.7}.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:26px}.card{padding:22px;border:1px solid rgba(255,255,255,.12);border-radius:18px;background:linear-gradient(180deg,#0a1c16,#071510);box-shadow:0 16px 36px rgba(0,0,0,.16)}.card h3{margin:0 0 8px;color:#f2df9a}.card p{margin:0;color:#9fb3a9;line-height:1.65}.app-card{display:grid;grid-template-columns:auto 1fr auto;gap:20px;align-items:center;margin-top:28px;padding:24px;border-radius:20px;border:1px solid rgba(246,197,58,.34);background:linear-gradient(135deg,#0f7047,#0b432d)}.app-card img{width:74px;height:74px;padding:6px;border-radius:16px;background:#fff;object-fit:contain}.app-card h2{margin:0 0 5px;font-size:28px}.app-card p{margin:0;color:#d9f2e4}.app-card a{padding:13px 18px;border-radius:11px;background:var(--gold);color:#1c1600;font-weight:900}
+    .footer{margin-top:30px;padding:23px 5vw;display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap;border-top:1px solid rgba(255,255,255,.12);background:#020b08;color:#d8e5de;font-size:13px}
+    .install-modal[hidden]{display:none}.install-modal{position:fixed;inset:0;z-index:1000;display:grid;place-items:center;padding:20px;background:rgba(0,0,0,.75);backdrop-filter:blur(5px)}.install-dialog{width:min(540px,96vw);position:relative;padding:28px;border-radius:22px;background:#fff;color:#17243a;box-shadow:0 30px 90px rgba(0,0,0,.45)}.install-dialog .close{position:absolute;right:14px;top:12px;width:38px;height:38px;border:0;border-radius:50%;font-size:24px}.install-dialog p{line-height:1.65;color:#5d6879}.install-dialog .modal-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}.install-dialog .modal-actions a,.install-dialog .modal-actions button{padding:12px 16px;border-radius:10px;border:0;font-weight:900}.open-app{background:#0d7047;color:#fff}.close-modal{background:#eceff4}.install-status{font-weight:900;color:#0d7047!important}.install-steps{padding-left:22px;line-height:1.8}
+    @media(max-width:1080px){.site-nav{align-items:flex-start}.nav-links{gap:6px}.nav-links>a,.portal-group>a{padding:7px 8px;font-size:10px}.hero{grid-template-columns:1.1fr .9fr;gap:18px}.cards{grid-template-columns:1fr 1fr}}
+    @media(max-width:760px){
+      .announcement{min-height:20px;padding:3px 8px;grid-template-columns:1fr auto 1fr;gap:5px;font-size:7px}.announcement span:first-child{text-align:left}.announcement span:last-child{text-align:right;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+      .site-nav{padding:5px 8px 6px;display:grid;grid-template-columns:1fr;gap:6px;position:sticky}.site-brand{min-width:0;min-height:42px;padding:0 4px;justify-content:flex-start}.site-brand img{width:36px;height:36px}.brand-copy strong{font-size:13px}.brand-copy small{font-size:8px}
+      .nav-links{display:flex;flex-wrap:nowrap;align-items:center;justify-content:flex-start;gap:6px;width:100%;overflow-x:auto;overflow-y:hidden;padding:0 1px 4px;scroll-snap-type:x mandatory;scrollbar-width:none;-ms-overflow-style:none}.nav-links::-webkit-scrollbar{display:none}.portal-group{display:contents}
+      .nav-links>a,.portal-group>a{flex:0 0 var(--mobile-icon-size,42px);width:var(--mobile-icon-size,42px);min-width:var(--mobile-icon-size,42px);height:var(--mobile-icon-size,42px);min-height:var(--mobile-icon-size,42px);padding:3px;border-radius:11px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;font-size:0;line-height:1;text-align:center;background:#091a15;border-color:rgba(246,197,58,.22);color:#dce8e1;white-space:nowrap;scroll-snap-align:start;box-shadow:none}.nav-links .micro-icon,.portal-group .micro-icon{display:grid;width:24px;height:24px;font-size:18px;line-height:1;overflow:visible}.nav-links .nav-label,.portal-group .nav-label{display:none}.nav-links .visitor,.nav-links .app-link,.portal-group>a{color:#fff;background:#0b2018;border-color:rgba(246,197,58,.32)}.nav-links .visitor{color:#1b1500;background:var(--gold)}.nav-links .app-link{background:#0e7047}.portal-group .owner{background:#4a3a16}.portal-group .admin{background:#17324c}.portal-group .teacher{background:#39234b}.portal-group .parent{background:#17402e}
+      .hero{height:var(--hero-mobile-height,250px);min-height:220px;max-height:300px;padding:12px 11px;grid-template-columns:minmax(0,1fr) 94px;gap:10px;align-items:center}.hero:after{width:190px;height:190px;right:-85px;top:-125px;opacity:.38}.hero-glow{width:135px;height:135px;left:-75px;bottom:-95px}.hero-copy{height:100%;justify-content:center}.eyebrow{padding:5px 8px;font-size:7px;letter-spacing:.05em;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.hero h1{font-size:clamp(20px,6vw,26px);line-height:1.72;margin:2px 0 5px;text-align:center;max-height:none;overflow:visible}.hero-actions{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:4px}.hero-actions a{min-height:34px;padding:6px 7px;font-size:8px;border-radius:8px;white-space:nowrap}.hero-visual{min-height:0;height:100%;max-height:170px}.logo-stage{width:90px;height:132px;min-height:0;max-height:none;padding:8px 5px;border-radius:16px}.logo-stage img{width:68px;max-height:100%;object-fit:contain}.logo-stage strong,.logo-stage small{display:none}.floating{display:none}
+      .cta-strip{margin:9px auto 0;grid-template-columns:1fr 1fr;padding:0 10px;gap:7px}.cta-card{padding:11px 10px;border-radius:11px;min-height:52px;display:flex;align-items:center}.cta-card strong{font-size:10px;line-height:1.3}.cta-card span{display:none}.content-section{padding:34px 14px 8px}.content-section h2{font-size:27px}.cards{grid-template-columns:1fr}.app-card{grid-template-columns:1fr;text-align:center}.app-card img{margin:auto}.app-card a{width:100%}.footer{padding:18px 14px;font-size:10px}
+    }
+    @media(max-width:420px){.hero{height:var(--hero-mobile-height,250px);grid-template-columns:minmax(0,1fr) 82px;padding:10px 9px}.hero h1{font-size:20px;line-height:1.72}.logo-stage{width:80px;height:118px}.logo-stage img{width:61px}.hero-actions{grid-template-columns:1fr 1fr}.cta-strip{grid-template-columns:1fr 1fr}}
+    .hero-dots{position:absolute;z-index:5;left:50%;bottom:9px;transform:translateX(-50%);display:flex;gap:6px}.hero-dots button{width:8px;height:8px;border:0;border-radius:50%;padding:0;background:#ffffff66}.hero-dots button.active{width:22px;border-radius:999px;background:var(--gold)}
+    .public-function-section{max-width:1240px;margin:0 auto;padding:42px 5vw 8px;overflow:hidden}.public-function-track{--visible-function-cards:4;--function-gap-total:42px;display:grid;grid-auto-flow:column;grid-auto-columns:calc((100% - var(--function-gap-total))/var(--visible-function-cards));gap:14px;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scroll-behavior:smooth;overscroll-behavior-inline:contain;padding:4px 2px 10px;scrollbar-width:none}.public-function-track::-webkit-scrollbar{display:none}.public-slider-controls{display:flex;align-items:center;gap:8px;flex:0 0 auto}.public-slider-controls[hidden]{display:none}.public-slider-controls button{width:40px;height:40px;border:1px solid var(--line);border-radius:12px;background:#0b2119;color:#fff;font-size:25px;line-height:1;cursor:pointer;box-shadow:0 10px 24px #0004}.public-slider-controls button:hover{border-color:var(--gold);color:var(--gold)}.public-function-card{scroll-snap-align:start;min-width:0;min-height:230px;padding:20px;border:1px solid var(--line);border-radius:20px;background:linear-gradient(145deg,#0b2c1e,#0d4a2e);box-shadow:0 16px 38px #0005;display:flex;flex-direction:column;overflow:hidden}.public-function-card[data-theme="gold"]{background:linear-gradient(145deg,#3d300b,#806416)}.public-function-card[data-theme="blue"]{background:linear-gradient(145deg,#102949,#18588b)}.public-function-card[data-theme="purple"]{background:linear-gradient(145deg,#301744,#63318b)}.public-function-card[data-theme="red"]{background:linear-gradient(145deg,#451a22,#873044)}.public-function-card img{width:100%;height:110px;object-fit:cover;border-radius:13px;margin-bottom:14px}.public-function-icon{width:50px;height:50px;display:grid;place-items:center;border-radius:15px;background:#ffffff1f;font-size:27px;margin-bottom:15px}.public-function-card h3{margin:0 0 8px;color:#fff;font-size:20px;overflow-wrap:anywhere}.public-function-card p{margin:0 0 16px;color:#d4e3da;line-height:1.55;font-size:12px;flex:1}.public-function-card a{display:inline-flex;align-items:center;justify-content:center;align-self:flex-start;min-height:36px;padding:8px 12px;border-radius:9px;background:var(--gold);color:#181200;font-size:10px;font-weight:900}
+    .public-slider-section{max-width:1240px;margin:0 auto;padding:54px 5vw 8px}.public-section-head{display:flex;align-items:end;justify-content:space-between;gap:15px;margin-bottom:20px}.public-section-head h2{margin:0;font-size:32px}.public-section-head p{margin:6px 0 0;color:var(--muted)}.public-slider-track{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(220px,280px);gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:10px}.public-person-card{scroll-snap-align:start;padding:16px;border:1px solid var(--line);border-radius:18px;background:linear-gradient(180deg,#0b2119,#07150f);box-shadow:0 16px 36px #0004}.public-person-card img{width:100%;height:170px;object-fit:cover;border-radius:13px;background:#10261d}.public-person-card .photo-placeholder{height:170px;border-radius:13px;display:grid;place-items:center;background:linear-gradient(135deg,#154d34,#10251d);font-size:52px}.public-person-card h3{margin:12px 0 4px;color:#fff}.public-person-card p{margin:3px 0;color:var(--muted);font-size:12px}.public-person-card strong{color:var(--gold)}
+    .public-gallery-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}.public-gallery-grid figure{margin:0;position:relative;overflow:hidden;border-radius:16px;border:1px solid var(--line);background:#0b2119}.public-gallery-grid img{display:block;width:100%;height:190px;object-fit:cover;transition:.25s}.public-gallery-grid figure:hover img{transform:scale(1.04)}.public-gallery-grid figcaption{position:absolute;left:8px;right:8px;bottom:8px;padding:8px 10px;border-radius:10px;background:#03100ccc;color:#fff;font-size:11px}
+    .custom-public-panel{max-width:1240px;margin:36px auto 0;padding:28px 5vw}.custom-public-panel-inner{display:grid;grid-template-columns:1fr minmax(220px,420px);gap:24px;align-items:center;padding:28px;border:1px solid var(--line);border-radius:22px;background:linear-gradient(135deg,#0b2119,#102d21)}.custom-public-panel img{width:100%;height:220px;object-fit:cover;border-radius:16px}.custom-public-panel h2{font-size:32px;margin:0 0 10px}.custom-public-panel p{color:var(--muted);line-height:1.7}.custom-public-panel a{display:inline-flex;margin-top:12px;padding:11px 16px;border-radius:10px;background:var(--gold);color:#1b1500;font-weight:900}
+    @media(max-width:1100px) and (min-width:761px){.public-function-track{--visible-function-cards:2;--function-gap-total:14px}}@media(max-width:760px){.public-function-section{padding:28px 14px 4px}.public-section-head{align-items:center}.public-function-track{display:grid;grid-auto-flow:column;grid-auto-columns:min(82vw,310px);gap:12px}.public-function-card{min-height:205px;padding:16px;border-radius:17px}.public-slider-controls button{width:36px;height:36px;border-radius:10px}.public-slider-section{padding:34px 14px 6px}.public-section-head h2{font-size:25px}.public-slider-track{grid-auto-columns:78vw;scrollbar-width:none}.public-slider-track::-webkit-scrollbar{display:none}.public-gallery-grid{grid-template-columns:1fr 1fr!important}.public-gallery-grid img{height:145px}.custom-public-panel{padding:20px 14px}.custom-public-panel-inner{grid-template-columns:1fr;padding:18px}.custom-public-panel img{height:180px}}
+  
+    /* Anjum-6.13 — balanced public website layout */
+    :root{--public-page-width:1180px}
+    .announcement,.site-nav,.hero,.cta-strip,.public-function-section,.content-section,.public-people-section,.public-gallery-section{padding-left:max(24px,calc((100vw - var(--public-page-width))/2));padding-right:max(24px,calc((100vw - var(--public-page-width))/2))}
+    .site-nav{min-height:66px;gap:28px}.site-brand{flex:0 0 auto}.nav-links{flex:1;justify-content:flex-end;gap:7px}.portal-group{flex:0 0 auto}
+    .hero{height:var(--hero-web-height,330px);min-height:310px;max-height:380px;grid-template-columns:minmax(0,1fr) minmax(360px,.88fr);gap:46px;padding-top:22px;padding-bottom:22px}
+    .hero-copy{align-items:center;text-align:center;max-width:720px;justify-self:center}.eyebrow{align-self:center}.hero h1{max-width:700px;margin:8px auto 10px;text-align:center;font-size:clamp(31px,2.8vw,42px);line-height:1.72}.hero-actions{justify-content:center;margin-top:10px}
+    .hero-visual{justify-self:center;width:100%;max-width:470px}.logo-stage{width:min(430px,100%);height:calc(100% - 10px);min-height:235px;max-height:305px}.float-admission{left:0;top:16px}.float-parent{right:0;bottom:16px}
+    .cta-strip{max-width:none;margin:14px auto 0;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.cta-card{min-height:74px;padding:17px 20px}
+    .public-function-section,.content-section,.public-people-section,.public-gallery-section{max-width:none;margin-left:auto;margin-right:auto}.public-function-section{padding-top:38px}.public-function-heading,.content-section>h2,.content-section>.lead{max-width:var(--public-page-width);margin-left:auto;margin-right:auto}.public-function-shell,.cards,.app-card,.public-people-track,.public-gallery-grid{max-width:var(--public-page-width);margin-left:auto;margin-right:auto}
+    .public-function-track{--visible-function-cards:4;--function-gap-total:48px;gap:16px}.public-function-card{min-height:224px}.cards{grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}.card{min-height:150px}
+    @media(max-width:1180px){
+      .announcement,.site-nav,.hero,.cta-strip,.public-function-section,.content-section,.public-people-section,.public-gallery-section{padding-left:24px;padding-right:24px}
+      .hero{grid-template-columns:minmax(0,1.08fr) minmax(320px,.92fr);gap:28px}.nav-links>a,.portal-group>a{padding-left:9px;padding-right:9px}
+    }
+    @media(max-width:900px){
+      .site-nav{gap:12px}.nav-links{justify-content:center}.portal-group{width:100%;justify-content:center}
+      .hero{height:var(--hero-mobile-height,255px);min-height:235px;max-height:285px;grid-template-columns:minmax(0,1fr) 112px;gap:12px;padding:14px 16px}.hero-copy{align-items:stretch}.eyebrow{align-self:center}.hero h1{font-size:clamp(21px,5.5vw,28px);line-height:1.7;margin:3px auto 6px}.hero-actions{display:grid;grid-template-columns:1fr 1fr;gap:7px;width:100%;margin-top:5px}.hero-actions a{min-height:36px;padding:7px 8px;font-size:9px}.hero-visual{max-width:112px}.logo-stage{width:108px;height:150px;min-height:0;padding:8px;border-radius:17px}.logo-stage img{width:76px;max-height:90%}.floating{display:none}
+      .cta-strip{padding-left:14px;padding-right:14px;gap:8px}.cta-card{min-height:58px;padding:12px 11px}.cta-card strong{font-size:12px}.cta-card span{display:none}
+      .public-function-section,.content-section,.public-people-section,.public-gallery-section{padding-left:14px;padding-right:14px}.public-function-track{--visible-function-cards:2;--function-gap-total:14px;gap:14px}.cards{grid-template-columns:1fr 1fr}
+    }
+    @media(max-width:560px){
+      .announcement{padding-left:10px;padding-right:10px;gap:8px}.announcement span:first-child,.announcement span:last-child{display:none}.site-nav{padding:9px 12px}.site-brand{min-width:0}.brand-copy strong{font-size:13px}.brand-copy small{font-size:8px}.nav-links{width:100%;display:grid;grid-template-columns:repeat(6,minmax(44px,1fr));gap:6px;overflow-x:auto}.nav-links>a,.portal-group>a{min-width:44px;padding:6px}.portal-group{display:contents}.nav-label{display:none}.micro-icon{font-size:16px}
+      .hero{height:var(--hero-mobile-height,242px);min-height:225px;max-height:260px;grid-template-columns:minmax(0,1fr) 88px;padding:11px 10px;gap:8px}.hero h1{font-size:clamp(19px,6vw,24px);line-height:1.68}.hero-visual{max-width:88px}.logo-stage{width:84px;height:126px}.logo-stage img{width:62px}.hero-actions a{font-size:8px;padding:6px 5px}
+      .cta-strip{grid-template-columns:1fr 1fr;padding-left:10px;padding-right:10px}.cta-card{padding:10px 8px}.cta-card strong{font-size:10px;line-height:1.25}
+      .public-function-track{--visible-function-cards:1;--function-gap-total:0px}.cards{grid-template-columns:1fr}.content-section h2{font-size:28px}.public-function-heading h2{font-size:28px}
+    }
+
+
+    /* Anjum-6.13 — desktop fit and single-line header */
+    @media (min-width:1181px){
+      :root{--public-page-width:1460px}
+      .announcement,.site-nav,.hero,.cta-strip,.public-function-section,.content-section,.public-people-section,.public-gallery-section{padding-left:max(20px,calc((100vw - var(--public-page-width))/2));padding-right:max(20px,calc((100vw - var(--public-page-width))/2))}
+      .site-nav{min-height:58px;padding-top:6px;padding-bottom:6px;display:grid;grid-template-columns:170px minmax(0,1fr);align-items:center;gap:16px}
+      .site-brand{min-width:0;width:170px}.site-brand img{width:40px;height:40px}.brand-copy strong{font-size:14px}.brand-copy small{font-size:9px}
+      .nav-links{min-width:0;display:flex;align-items:center;justify-content:flex-end;flex-wrap:nowrap;gap:4px;overflow:visible}
+      .nav-links>a,.portal-group>a{min-height:32px;padding:6px 8px;border-radius:8px;font-size:10px;gap:4px}
+      .portal-group{display:flex;flex:0 0 auto;flex-wrap:nowrap;gap:4px}
+      .micro-icon{width:16px;height:16px;font-size:12px}
+      .hero{height:var(--hero-web-height,300px);min-height:280px;max-height:320px;grid-template-columns:minmax(0,1.14fr) minmax(350px,.86fr);gap:30px;padding-top:18px;padding-bottom:18px}
+      .hero-copy{max-width:780px}.hero h1{max-width:760px;font-size:clamp(30px,2.45vw,39px);line-height:1.66;margin:4px auto 7px}.hero-actions{margin-top:6px}
+      .hero-visual{max-width:470px}.logo-stage{width:min(420px,100%);min-height:220px;max-height:278px}
+      .cta-strip{max-width:var(--public-page-width);padding-left:0;padding-right:0}
+      .public-function-section,.content-section,.public-slider-section,.custom-public-panel{max-width:var(--public-page-width)}
+      .content-section{padding-left:0;padding-right:0}.public-function-section{padding-left:0;padding-right:0}
+      .public-slider-section,.custom-public-panel{padding-left:0;padding-right:0}
+      .cards,.app-card,.public-function-track,.public-slider-track,.public-gallery-grid{max-width:none;width:100%}
+    }
+    @media (min-width:1181px) and (max-width:1380px){
+      :root{--public-page-width:1328px}
+      .site-nav{grid-template-columns:150px minmax(0,1fr);gap:10px}.site-brand{width:150px}.nav-links{gap:2px}.nav-links>a,.portal-group>a{padding:5px 6px;font-size:9px}.micro-icon{width:15px;height:15px;font-size:11px}.portal-group{gap:3px}
+      .hero{grid-template-columns:minmax(0,1.12fr) minmax(330px,.88fr);gap:24px}.hero h1{font-size:clamp(29px,2.7vw,37px)}
+    }
+
+    /* V75_EXACT_PUBLIC_TOP_NAV_TEXT_ONLY_NO_ICONS */
+    .nav-links .nav-label,.portal-group .nav-label{display:inline!important}
+    .nav-links>a,.portal-group>a{gap:0!important}
+    .public-campus-menu-v55>summary{gap:5px!important}
+    @media(max-width:760px){
+      .site-nav{align-items:stretch!important;gap:8px!important}
+      .nav-links{display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr))!important;gap:6px!important;width:100%!important;overflow:visible!important;padding:0!important;scroll-snap-type:none!important}
+      .portal-group{display:contents!important}
+      .public-campus-menu-v55{width:auto!important;min-width:0!important}
+      .nav-links>a,.portal-group>a,.public-campus-menu-v55>summary{
+        width:100%!important;min-width:0!important;height:auto!important;min-height:36px!important;
+        padding:7px 4px!important;border-radius:10px!important;display:flex!important;flex-direction:row!important;
+        align-items:center!important;justify-content:center!important;gap:3px!important;font-size:9px!important;font-weight:900!important;
+        line-height:1.12!important;text-align:center!important;white-space:normal!important;letter-spacing:.01em!important;
+        background:linear-gradient(180deg,rgba(18,45,34,.98),rgba(7,25,19,.98))!important;
+        color:#eef8f2!important;border:1px solid rgba(246,197,58,.30)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.04)!important;
+      }
+      .nav-links .visitor{background:linear-gradient(180deg,#f6ca48,#dda916)!important;color:#171100!important;border-color:#f6d66c!important}
+      .nav-links .app-link{background:linear-gradient(180deg,#16865a,#0d6544)!important;color:#fff!important;border-color:#2bc986!important}
+      .portal-group .owner{background:linear-gradient(180deg,#604b1c,#3e3012)!important}
+      .portal-group .admin{background:linear-gradient(180deg,#22486b,#16324b)!important}
+      .portal-group .teacher{background:linear-gradient(180deg,#56346f,#3a244d)!important}
+      .portal-group .parent{background:linear-gradient(180deg,#1f5b41,#173e2f)!important}
+      .nav-links .nav-label,.portal-group .nav-label{display:block!important;overflow:visible!important}
+      .campus-caret-v55{font-size:8px!important;line-height:1!important;flex:0 0 auto!important}
+      .public-campus-menu-v55>summary{justify-content:center!important}
+    }
+    @media(max-width:390px){
+      .nav-links{grid-template-columns:repeat(4,minmax(0,1fr))!important}
+      .nav-links>a,.portal-group>a,.public-campus-menu-v55>summary{min-height:34px!important;padding:6px 3px!important;font-size:8.5px!important}
+    }
+
+</style>
+
+  <script src="/vendor/toss-vendor-runtime.js"></script>
+  <script type="importmap">{"imports":{"firebase/app":"/vendor/firebase-app.js","firebase/auth":"/vendor/firebase-auth.js","firebase/firestore":"/vendor/firebase-firestore.js","firebase/storage":"/vendor/firebase-storage.js"}}</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>.toss-whatsapp-float{position:fixed;right:20px;bottom:22px;z-index:2147483647;width:62px;height:62px;border-radius:50%;display:flex!important;align-items:center;justify-content:center;background:#25D366!important;color:#fff!important;border:3px solid #fff;box-shadow:0 8px 28px rgba(0,0,0,.45),0 0 0 5px rgba(37,211,102,.18);text-decoration:none!important;cursor:pointer;opacity:1!important;visibility:visible!important}.toss-whatsapp-float svg{width:38px;height:38px;display:block}.toss-whatsapp-float:hover{transform:scale(1.04)}@media(max-width:640px){.toss-whatsapp-float{right:14px;bottom:78px;width:56px;height:56px}.toss-whatsapp-float svg{width:34px;height:34px}}</style><style>
+
+/* AC/ST MANUAL INPUT HIGHLIGHT — additive UI-only change */
+.toss-ac-st-highlight {
+  position: relative;
+}
+.toss-ac-st-highlight input,
+input[data-field="parentAcNo"],
+input[data-field="studentStNo"],
+input[name="parentAcNo"],
+input[name="studentStNo"],
+#parentAcNo,
+#studentStNo {
+  border: 2px solid #d6a629 !important;
+  box-shadow: 0 0 0 2px rgba(214,166,41,.16), 0 0 14px rgba(214,166,41,.16) !important;
+  background: linear-gradient(180deg, rgba(70,48,12,.42), rgba(10,16,22,.96)) !important;
+  color: #fff4c2 !important;
+  font-weight: 800 !important;
+}
+input[data-field="parentAcNo"]:focus,
+input[data-field="studentStNo"]:focus,
+input[name="parentAcNo"]:focus,
+input[name="studentStNo"]:focus,
+#parentAcNo:focus,
+#studentStNo:focus {
+  outline: none !important;
+  border-color: #ffd54a !important;
+  box-shadow: 0 0 0 3px rgba(255,213,74,.20), 0 0 22px rgba(255,213,74,.30) !important;
+}
+
+</style>
+<link rel="stylesheet" href="toss-whatsapp-birthday.css">
+<link rel="stylesheet" href="toss-birthday-admin-permission.css">
+</head>
+<body data-release="Anjum-6.13-PUBLIC-HOME"><a id="toss-whatsapp-float" class="toss-whatsapp-float" href="https://wa.me/?text=Assalam-o-Alaikum%2C%20I%20want%20to%20contact%20the%20school." target="_blank" rel="noopener noreferrer" aria-label="WhatsApp School" title="WhatsApp School"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="15" fill="#fff"/><path d="M11.2 8.9c.45-.47 1.18-.5 1.67-.08l2.1 1.8c.44.38.56 1.03.28 1.54l-.86 1.55c.87 1.76 2.1 3.02 3.86 3.9l1.56-.86c.51-.28 1.16-.16 1.54.28l1.8 2.1c.42.49.39 1.22-.08 1.67l-1.02.98c-.69.66-1.68.92-2.6.67-5.06-1.38-8.73-5.05-10.11-10.11-.25-.92.01-1.91.67-2.6l.99-1.02Z" fill="#25D366"/></svg></a>
+  <div class="public-static">
+    <div class="announcement" data-panel="utility"><span id="public-announcement">Admissions Open</span><strong id="public-school-name-top">THE ONE SCHOOL SYSTEM ZAFARWAL</strong><span id="public-announcement-secondary">Visitor Portal Available · Anjum-6.13</span></div>
+    <header class="site-nav" data-panel="header">
+      <a class="site-brand" href="/"><img id="public-brand-logo" src="/assets/toss-mark.png" alt="TOSS"><div class="brand-copy"><strong id="public-short-name">TOSS</strong><small id="public-location-name">ZAFARWAL</small></div></a>
+      <nav class="nav-links" aria-label="Main navigation">
+        <details id="public-campus-menu-v55" class="public-campus-menu-v55"><summary title="Choose school campus"><span class="nav-label">Select Campus</span><span class="campus-caret-v55">▾</span></summary><div id="public-campus-options-v55" class="public-campus-options-v55"><span class="public-campus-loading-v55">Loading campuses…</span></div></details><a href="#about" title="About" aria-label="About"><span class="nav-label">About</span></a><a href="#academics" title="Academics" aria-label="Academics"><span class="nav-label">Academics</span></a><a href="#calendar" title="10-Day Calendar" aria-label="10-Day Calendar"><span class="nav-label">Calendar</span></a><a href="#events" title="Events" aria-label="Events"><span class="nav-label">Events</span></a><a href="/shop" title="Online Shop" aria-label="Online Shop"><span class="nav-label">Shop</span></a><a class="visitor" href="/visitor/" title="Visitor Portal" aria-label="Visitor Portal"><span class="nav-label">Visitor</span></a><a href="#contact" title="Contact" aria-label="Contact"><span class="nav-label">Contact</span></a><a class="app-link" href="/?install=app" data-install-app title="Download App" aria-label="Download App"><span class="nav-label">App</span></a>
+        <div class="portal-group"><a class="owner" href="/login?role=owner" title="Owner Login" aria-label="Owner Login"><span class="nav-label">Owner</span></a><a class="admin" href="/login?role=admin" title="Admin Login" aria-label="Admin Login"><span class="nav-label">Admin</span></a><a class="teacher" href="/login?role=teacher" title="Teacher Login" aria-label="Teacher Login"><span class="nav-label">Teacher</span></a><a class="parent" href="/login?role=parent" title="Parent Login" aria-label="Parent Login"><span class="nav-label">Parent</span></a></div>
+      </nav>
+    </header>
+    <main>
+      <section class="hero" id="public-hero" data-panel="hero">
+        <div class="hero-glow"></div>
+        <div class="hero-copy"><span class="eyebrow" id="public-hero-eyebrow">✣ SMART EDUCATION PLATFORM</span><h1 id="public-hero-title" class="urdu-title" lang="ur" dir="rtl">اپنے اسکول کو جدید محفوظ اور مکمل ڈیجیٹل نظام میں تبدیل کریں</h1><p id="public-hero-description">The ONE School System Zafarwal provides quality education, strong character building, modern learning and a safe, caring environment for every child.<span class="urdu-detail" lang="ur" dir="rtl">داخلہ، فیس، حاضری، نتائج، تنخواہ، والدین و اساتذہ پورٹل، اسکول شاپ اور تمام انتظامی امور ایک ہی جدید نظام میں۔</span></p><div class="hero-actions"><a id="public-hero-primary" class="apply-button" href="/visitor/?intent=admission">Apply for Admission　›</a><a id="public-hero-secondary" class="download-button" href="/?install=app" data-install-app>⬇ Download App</a></div><div class="contact-strip"><a href="tel:+923078267787">⌕ +92 307 8267787</a><a href="https://wa.me/923078267787" target="_blank" rel="noreferrer">◯ WhatsApp</a><a href="mailto:theoneschoolsystemzwl@gmail.com">theoneschoolsystemzwl@gmail.com</a></div></div>
+        <div class="hero-visual"><div class="logo-stage" id="public-hero-stage"><img id="public-hero-image" src="/assets/toss-mark.png" alt="TOSS Logo"><strong id="public-hero-school-name">THE ONE SCHOOL SYSTEM ZAFARWAL</strong><small id="public-hero-school-location">ZAFARWAL</small></div><div class="floating float-admission"><span class="check">✓</span><div><strong>Admissions Open</strong><span>Apply online today</span></div></div><div class="floating float-parent"><span class="check">♢</span><div><strong>Secure Parent Portal</strong><span>Attendance, fees &amp; results</span></div></div></div><div id="public-hero-dots" class="hero-dots"></div>
+      </section>
+      <section class="cta-strip" data-panel="admissionCta"><a class="cta-card" href="/visitor/?intent=job"><strong>Apply for a Teaching Job</strong><span>Create a Visitor Account and submit your online job application.</span></a><a class="cta-card" href="/visitor/?intent=admission"><strong>Apply for Student Admission</strong><span>Use one account to apply for admission of up to six children.</span></a></section><section id="campus-profile-v56" data-campus-profile-v56><div class="campus-profile-shell-v56"><div class="campus-why-head-v56"><div><h2 id="campus-why-title-v56">Why Our Campus?</h2><p id="campus-why-subtitle-v56">A separate public identity for every school campus.</p></div><p id="campus-profile-location-v56"></p></div><div id="campus-why-grid-v56" class="campus-why-grid-v56"></div><div class="campus-structure-v56"><span class="campus-structure-icon-v56">🏫</span><div><h3 id="campus-structure-title-v56">Our School Structure</h3><p id="campus-structure-text-v56"></p></div><small id="campus-structure-note-v56"></small></div></div></section>
+      <section id="function-boxes" class="public-function-section" data-panel="functionBoxes" hidden><div class="public-section-head"><div><h2 id="function-section-title">School Software Functions</h2><p id="function-section-text">Explore the main services available for students, parents, teachers and school management.</p></div><div id="function-slider-controls" class="public-slider-controls" hidden><button id="function-prev" type="button" aria-label="Previous school functions">‹</button><button id="function-next" type="button" aria-label="Next school functions">›</button></div></div><div id="function-boxes-track" class="public-function-track"></div></section>
+      <section id="top-students" class="public-slider-section" data-panel="topStudents" hidden><div class="public-section-head"><div><h2>Top Students</h2><p>Celebrating academic excellence and student achievement.</p></div></div><div id="top-students-track" class="public-slider-track"></div></section>
+      <section id="positions" class="public-slider-section" data-panel="positions" hidden><div class="public-section-head"><div><h2>Positions &amp; Honours</h2><p>Examination positions, awards and school distinctions.</p></div></div><div id="positions-track" class="public-slider-track"></div></section>
+      <section id="gallery" class="public-slider-section" data-panel="gallery" hidden><div class="public-section-head"><div><h2>School Picture Gallery</h2><p>Latest school activities, events and student moments.</p></div></div><div id="public-gallery-grid" class="public-gallery-grid"></div></section>
+      <div id="custom-public-panels"></div>
+      <section id="about" class="content-section" data-panel="highlights"><h2>About Our School</h2><p class="lead">A modern school management and learning environment designed for students, parents, teachers and school administration.</p><div class="cards"><article class="card"><h3>Secure School Records</h3><p>Session-wise admissions, fees, attendance, examinations and results.</p></article><article class="card"><h3>Parent Services</h3><p>Fees, results, date sheets, messages and school alerts in one place.</p></article><article class="card"><h3>Teacher Workspace</h3><p>Attendance, diary, syllabus planning and assigned class work.</p></article></div></section>
+      <section id="academics" class="content-section" data-panel="academics"><h2>Academic Programmes</h2><p class="lead">Play, Nursery, Prep and Classes One to Eight with session-linked academic planning.</p></section>
+      <section id="calendar" class="content-section" data-panel="calendar"><h2>10-Day School Calendar</h2><p class="lead">Upcoming school days, holidays, examinations, events and admission updates are published through TOSS.</p></section>
+      <section id="events" class="content-section" data-panel="events"><h2>Events &amp; School Updates</h2><p class="lead">School notices, examination dates and parent information remain available online.</p></section>
+      <section class="content-section" data-panel="app"><div class="app-card"><img src="/assets/toss-icon-192.png" alt="TOSS App"><div><h2>Install the TOSS School App</h2><p>Use the same secure system on Android, iPhone, tablet, Chrome and Microsoft Edge.</p></div><a href="/?install=app" data-install-app>Download App</a></div></section>
+      <section id="contact" class="content-section" data-panel="contact"><h2>Contact</h2><p id="public-contact-line" class="lead">School contact information will appear here.</p></section>
+    </main>
+    <footer class="footer" data-panel="contact"><span id="public-footer-name">THE ONE SCHOOL SYSTEM ZAFARWAL</span><span id="public-footer-version">Anjum-6.13</span></footer>
+  </div>
+  <div id="install-modal" class="install-modal" role="dialog" aria-modal="true" aria-labelledby="install-title" hidden><section class="install-dialog"><button class="close" type="button" aria-label="Close" data-close-install>×</button><img src="/assets/toss-icon-192.png" width="72" height="72" alt="TOSS App Icon"><h2 id="install-title">Install TOSS School App</h2><p id="install-status" class="install-status">Preparing app installation…</p><div id="install-help"></div><div class="modal-actions"><a class="open-app" href="/app/">Open Web App</a><button class="close-modal" type="button" data-close-install>Close</button></div></section></div>
+  <script type="module">
+  import { db } from '/modules/firebase.js';
+  import { collection as rawCollection, doc as rawDoc, getDoc, getDocs, onSnapshot, query, where } from 'firebase/firestore';
+  (async function(){
+    const DEFAULT_SCHOOL_ID='SCH-001';
+    const cleanSchoolId=(value)=>{const next=String(value||'').trim().toUpperCase();return /^SCH-\d{3,}$/.test(next)?next:DEFAULT_SCHOOL_ID};
+    const requestedSchoolId=cleanSchoolId(new URLSearchParams(location.search).get('school')||localStorage.getItem('toss:active-school-id')||DEFAULT_SCHOOL_ID);
+    localStorage.setItem('toss:active-school-id',requestedSchoolId);
+    const schoolId=requestedSchoolId;
+    const scopedDoc=(...parts)=>schoolId===DEFAULT_SCHOOL_ID?rawDoc(db,...parts):rawDoc(db,'schools',schoolId,...parts);
+    const scopedCollection=(...parts)=>schoolId===DEFAULT_SCHOOL_ID?rawCollection(db,...parts):rawCollection(db,'schools',schoolId,...parts);
+    const schoolify=(href)=>{try{const value=String(href||'').trim();if(!value||value.startsWith('#')||value.startsWith('mailto:')||value.startsWith('tel:')||/^https?:\/\//i.test(value))return value;const u=new URL(value,location.origin);if(u.origin!==location.origin)return value;if(u.pathname.startsWith('/login')||u.pathname.startsWith('/auth')||u.pathname.startsWith('/visitor'))u.searchParams.set('school',schoolId);return `${u.pathname}${u.search}${u.hash}`}catch{return href}};
+    const fallback={
+      schoolName:'THE ONE SCHOOL SYSTEM ZAFARWAL',shortName:'TOSS',phone:'+92 302 042 1665',whatsapp:'+92 307 8267787',email:'theoneschoolsystemzwl@gmail.com',admissionOpen:true,announcementText:'Admissions Open',announcementSecondary:'Visitor Portal Available',heroAutoplay:true,heroInterval:5,heroTransition:'fade',heroDesktopHeight:300,heroMobileHeight:242,functionSectionTitle:'School Software Functions',functionSectionText:'Explore the main services available for students, parents, teachers and school management.',functionAutoplay:true,functionInterval:4,functionCardWidth:260,galleryColumns:4,mobileIconSize:42,
+      heroSlides:[{id:'hero-1',enabled:true,order:1,eyebrow:'SMART EDUCATION PLATFORM',title:'اپنے اسکول کو جدید محفوظ اور مکمل ڈیجیٹل نظام میں تبدیل کریں',description:'داخلہ، فیس، حاضری، نتائج، تنخواہ، والدین و اساتذہ پورٹل اور تمام انتظامی امور ایک ہی محفوظ نظام میں۔',primaryLabel:'Apply for Admission',primaryUrl:'/visitor/?intent=admission',secondaryLabel:'Download App',secondaryUrl:'/?install=app',imageUrl:'/assets/toss-mark.png',imageFit:'contain',overlay:38}],
+      panels:[],functionBoxes:[{id:'function-admission',enabled:true,order:1,icon:'📝',title:'New Admission',description:'Create parent accounts and complete student admission records.',buttonLabel:'Open Admission',buttonUrl:'/visitor/?intent=admission',theme:'green'},{id:'function-fees',enabled:true,order:2,icon:'💳',title:'Fees & Accounts',description:'Manage fees, receipts, discounts and school shop charges.',buttonLabel:'Parent Login',buttonUrl:'/login?role=parent',theme:'gold'},{id:'function-attendance',enabled:true,order:3,icon:'✅',title:'Attendance',description:'Student and teacher attendance with monthly records.',buttonLabel:'Teacher Login',buttonUrl:'/login?role=teacher',theme:'blue'},{id:'function-results',enabled:true,order:4,icon:'🏆',title:'Results & Examination',description:'Term results, Friday Tests, grades and report cards.',buttonLabel:'View Portal',buttonUrl:'/login',theme:'purple'}],topStudents:[],positions:[],galleryMediaIds:[]
+    };
+    const campusDefaults=(profile={})=>{
+      const jakarta=schoolId==='SCH-002'||/jakarta|indonesia/i.test(`${profile.city||''} ${profile.country||''} ${profile.displayName||''}`);
+      return jakarta?{campusPageEnabled:true,campusTheme:'jakarta-blue',campusAccentColor:'#1264d8',campusAccentColor2:'#23b7d9',campusHeroMode:'profile',campusHeroEyebrow:'THE ONE SCHOOL SYSTEM',campusHeroTitle:'JAKARTA CAMPUS',campusTagline:'Quality Education for a Brighter Tomorrow',campusHeroBody:'Mendidik dengan Hati, Membangun Generasi Cerdas dan Berkarakter.',campusHeroImageUrl:'/assets/campus-jakarta-children.jpg',campusWhyTitle:'Why Jakarta Campus?',campusHighlight1Title:'Modern Facilities',campusHighlight1Text:'Smart classrooms, learning resources and a safe student environment.',campusHighlight2Title:'Qualified Teachers',campusHighlight2Text:'Experienced teachers focused on student progress and character building.',campusHighlight3Title:'Holistic Development',campusHighlight3Text:'Academic, social and co-curricular development for every learner.',campusHighlight4Title:'Global Perspective',campusHighlight4Text:'Modern learning connected with local values and global skills.',campusStructureTitle:'Our School Structure',campusStructureText:'Playgroup • Kindergarten • Primary • Junior Classes',campusStructureNote:'Jakarta, Indonesia'}:{campusPageEnabled:true,campusTheme:'zafarwal-green',campusAccentColor:'#159447',campusAccentColor2:'#d7b436',campusHeroMode:'profile',campusHeroEyebrow:'THE ONE SCHOOL SYSTEM',campusHeroTitle:'ZAFARWAL CAMPUS',campusTagline:'Ilm, Akhlaq aur Tarbiyat Hamari Pehchan',campusHeroBody:'علم کے ساتھ اخلاق، کردار سازی، نظم و ضبط اور ہر بچے کی مکمل تربیت ہماری ترجیح ہے۔',campusHeroImageUrl:'/assets/campus-zafarwal-children.jpg',campusWhyTitle:'Why Zafarwal Campus?',campusHighlight1Title:'Strong Values',campusHighlight1Text:'Modern education with discipline, respect, responsibility and character building.',campusHighlight2Title:'Experienced Faculty',campusHighlight2Text:'Committed teachers focused on concept learning and student progress.',campusHighlight3Title:'Discipline & Care',campusHighlight3Text:'A safe, organised and caring environment for every student.',campusHighlight4Title:'Community Focused',campusHighlight4Text:'Strong connection with parents and the local community.',campusStructureTitle:'Our School Structure',campusStructureText:'Play • Nursery • Prep • Classes One to Eight',campusStructureNote:'Zafarwal, District Narowal, Pakistan'};
+    };
+    const byId=(id)=>document.getElementById(id);
+    const esc=(value)=>String(value??'').replace(/[&<>"']/g,(character)=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[character]));
+    const setText=(id,value)=>{const element=byId(id);if(element&&value!==undefined&&value!==null)element.textContent=String(value)};
+    const setLink=(id,label,url)=>{const element=byId(id);if(!element)return;if(label)element.textContent=label;if(url)element.href=schoolify(url);element.hidden=!label};
+    try{
+      if(!db)return;
+      const [schoolsSnap,schoolSnap,websiteSnap]=await Promise.all([
+        getDocs(rawCollection(db,'schools')),
+        getDoc(rawDoc(db,'schools',schoolId)),
+        getDoc(scopedDoc('publicContent','website'))
+      ]);
+      let schools=schoolsSnap.docs.map((item)=>({id:cleanSchoolId(item.id),...item.data()})).filter((item)=>item.deleted!==true&&String(item.status||'active').toLowerCase()!=='deleted'&&String(item.status||'active').toLowerCase()!=='inactive');
+      if(!schools.some((item)=>cleanSchoolId(item.id)===DEFAULT_SCHOOL_ID))schools.unshift({id:DEFAULT_SCHOOL_ID,schoolNo:1,branchLabel:'School 1',displayName:'THE ONE SCHOOL SYSTEM ZAFARWAL',shortName:'TOSS ZAFARWAL',country:'Pakistan',city:'Zafarwal',region:'Punjab',address:'Zafarwal, District Narowal, Pakistan',status:'active'});
+      schools=schools.sort((a,b)=>Number(String(a.id).match(/(\d+)$/)?.[1]||999)-Number(String(b.id).match(/(\d+)$/)?.[1]||999));
+      const activeProfile=schoolSnap.exists()?{id:schoolSnap.id,...schoolSnap.data()}:(schools.find((item)=>cleanSchoolId(item.id)===schoolId)||schools[0]||{});
+      const campus={...campusDefaults(activeProfile),...activeProfile};
+      document.body.dataset.campusTheme=String(campus.campusTheme||'zafarwal-green');
+      document.documentElement.style.setProperty('--campus-accent',String(campus.campusAccentColor||'#159447'));
+      document.documentElement.style.setProperty('--campus-accent2',String(campus.campusAccentColor2||'#d7b436'));
+      // APP ↔ WEB LIVE SYNC: public website watches the same Firebase campus/profile/content records.
+      // A changed public record triggers a lightweight page refresh so the public web never
+      // remains on stale cached content while the installed app/admin portal uses the same source.
+      let liveSyncRefreshTimer = null;
+      let liveSyncReady = false;
+      const scheduleLiveRefresh = () => {
+        if (!liveSyncReady || liveSyncRefreshTimer) return;
+        liveSyncRefreshTimer = setTimeout(() => { location.reload(); }, 250);
+      };
+      try {
+        onSnapshot(scopedDoc('publicContent','website'), () => scheduleLiveRefresh(), () => undefined);
+        onSnapshot(rawDoc(db,'schools',schoolId), () => scheduleLiveRefresh(), () => undefined);
+      } catch {}
+      const websiteData=websiteSnap.exists()?websiteSnap.data():{};
+      const site={...fallback,...websiteData,schoolName:activeProfile.displayName||websiteData.schoolName||fallback.schoolName,shortName:activeProfile.shortName||websiteData.shortName||fallback.shortName,phone:activeProfile.phone||websiteData.phone||fallback.phone,whatsapp:activeProfile.whatsapp||websiteData.whatsapp||fallback.whatsapp,email:activeProfile.email||websiteData.email||fallback.email,address:activeProfile.address||websiteData.address||'',country:activeProfile.country||'',city:activeProfile.city||'',region:activeProfile.region||'',logoDataUrl:activeProfile.logoDataUrl||websiteData.logoDataUrl||'',schoolId};
+      const waButton=document.getElementById('toss-whatsapp-float'); if(waButton){const rawWa=String(site.whatsapp||site.phone||'').trim();const waPhone=rawWa.replace(/\D/g,'').replace(/^0/,'92');const waText=encodeURIComponent(`Assalam-o-Alaikum, I want to contact ${String(site.schoolName||'the school')}.`);waButton.href=waPhone?`https://wa.me/${waPhone}?text=${waText}`:`https://wa.me/?text=${waText}`;}
+      let mediaDocs=[];try{const mediaQuery=schoolId===DEFAULT_SCHOOL_ID?query(scopedCollection('media'),where('status','==','approved')):query(scopedCollection('media'),where('status','==','approved'),where('publicUse','==',true));const mediaSnap=await getDocs(mediaQuery);mediaDocs=mediaSnap.docs}catch{}
+      const media=new Map(mediaDocs.map((item)=>[item.id,{id:item.id,...item.data()}]));
+      liveSyncReady = true;
+      const campusMenu=byId('public-campus-menu-v55');const campusOptions=byId('public-campus-options-v55');
+      if(campusOptions){campusOptions.innerHTML='';schools.forEach((school)=>{const id=cleanSchoolId(school.id);const number=String(Number(String(id).match(/(\d+)$/)?.[1]||1)).padStart(2,'0');const button=document.createElement('button');button.type='button';button.className=`public-campus-option-v55 ${id===schoolId?'active':''}`;button.innerHTML=`<span class="public-campus-no-v55">${number}</span><span class="public-campus-copy-v55"><strong>${esc(`School ${Number(number)} · ${school.displayName||school.branchLabel||id}`)}</strong><small>${esc(`${id} · ${[school.city,school.country].filter(Boolean).join(', ')||'Location not set'}`)}</small></span>${id===schoolId?'<em>CURRENT</em>':'<span class="public-campus-arrow-v55" aria-hidden="true">›</span>'}`;button.addEventListener('click',()=>{if(id===schoolId){if(campusMenu)campusMenu.open=false;return;}localStorage.setItem('toss:active-school-id',id);const url=new URL(location.href);url.searchParams.set('school',id);location.assign(`${url.pathname}${url.search}${url.hash}`)});campusOptions.appendChild(button)});if(campusMenu){campusMenu.title=`Current campus: ${site.schoolName} (${schoolId})`;}}
+      const imageFor=(item)=>media.get(String(item?.imageMediaId||item?.photoMediaId||''))?.dataUrl||String(item?.imageUrl||'');
+      setText('public-announcement',site.announcementText|| (site.admissionOpen?'Admissions Open':'Admissions Closed'));
+      setText('public-school-name-top',site.schoolName);
+      setText('public-announcement-secondary',`${site.announcementSecondary||'Visitor Portal Available'} · Anjum-6.13`);
+      setText('public-short-name',site.shortName||'TOSS');
+      document.title=`${site.schoolName} · Anjum-6.13`;
+      const publicBrandLogo=byId('public-brand-logo');if(publicBrandLogo&&site.logoDataUrl)publicBrandLogo.src=site.logoDataUrl;
+      setText('public-location-name',site.city||site.country||schoolId);
+      setText('public-hero-school-location',[site.city,site.country].filter(Boolean).join(' · ')||schoolId);
+      setText('public-contact-line',[site.address,site.phone?`Phone: ${site.phone}`:'',site.whatsapp?`WhatsApp: ${site.whatsapp}`:'',site.email].filter(Boolean).join(' · ')||`${site.schoolName} · ${schoolId}`);
+      setText('public-hero-school-name',site.schoolName);
+      setText('public-footer-name',site.schoolName);
+      setText('public-footer-version','Anjum-6.13');
+      const panels=Array.isArray(site.panels)?[...site.panels].sort((a,b)=>Number(a.order||0)-Number(b.order||0)):[];
+      const panelById=new Map(panels.map((item)=>[item.id,item]));
+      document.querySelectorAll('[data-panel]').forEach((element)=>{
+        const panel=panelById.get(element.dataset.panel);
+        if(panel&&panel.visible===false)element.hidden=true;
+        if(panel?.heading){const heading=element.querySelector('h2');if(heading)heading.textContent=panel.heading}
+        if(panel?.body){const lead=element.querySelector('.lead, p');if(lead)lead.textContent=panel.body}
+      });
+      const hero=byId('public-hero');
+      if(hero){const savedWeb=Number(site.heroDesktopHeight||300);const savedMobile=Number(site.heroMobileHeight||250);const webHeight=savedWeb<280?300:Math.min(320,Math.max(280,savedWeb));const mobileHeight=savedMobile<220?250:Math.min(300,Math.max(220,savedMobile));hero.style.setProperty('--hero-web-height',`${webHeight}px`);hero.style.setProperty('--hero-mobile-height',`${mobileHeight}px`);}document.documentElement.style.setProperty('--mobile-icon-size',`${Number(site.mobileIconSize||42)}px`);document.documentElement.style.setProperty('--function-card-width',`${Number(site.functionCardWidth||260)}px`);document.documentElement.style.setProperty('--gallery-columns',String(Number(site.galleryColumns||4)));
+      const slides=(Array.isArray(site.heroSlides)?site.heroSlides:[]).filter((item)=>item.enabled!==false).sort((a,b)=>Number(a.order||0)-Number(b.order||0));
+      const sliderBase=slides.length?slides:fallback.heroSlides;
+      const campusHeroImage=campus.campusHeroImageDataUrl||campus.campusHeroImageUrl||campus.coverDataUrl||sliderBase[0]?.imageUrl||'/assets/toss-mark.png';
+      const campusSlide={...(sliderBase[0]||{}),id:'campus-profile-hero',eyebrow:campus.campusHeroEyebrow||sliderBase[0]?.eyebrow||'THE ONE SCHOOL SYSTEM',title:campus.campusHeroTitle||sliderBase[0]?.title||site.schoolName,description:[campus.campusTagline,campus.campusHeroBody].filter(Boolean).join(' — '),primaryLabel:'About Our Campus',primaryUrl:'#campus-profile-v56',secondaryLabel:'Apply for Admission',secondaryUrl:'/visitor/?intent=admission',imageUrl:campusHeroImage,imageFit:'cover',imagePosition:'center',overlay:18,accent:campus.campusAccentColor||'#159447'};
+      const activeSlides=(campus.campusPageEnabled!==false&&String(campus.campusHeroMode||'profile')==='profile')?[campusSlide,...sliderBase.slice(1)]:sliderBase;
+      let slideIndex=0;
+      const dots=byId('public-hero-dots');
+      const renderSlide=(index)=>{
+        const slide=activeSlides[index]||activeSlides[0];if(!slide)return;
+        slideIndex=index;
+        setText('public-hero-eyebrow',`✣ ${slide.eyebrow||'SMART EDUCATION PLATFORM'}`);
+        const cleanHeroTitle=String(slide.title||site.heroTitle||fallback.heroSlides[0].title||'').normalize('NFC').replace(/[،,]+/g,' ').replace(/\s+/g,' ').trim();setText('public-hero-title',cleanHeroTitle);
+        const description=byId('public-hero-description');if(description)description.childNodes[0].nodeValue=String(slide.description||site.heroText||'');
+        setLink('public-hero-primary',slide.primaryLabel||'Apply for Admission',slide.primaryUrl||'/visitor/?intent=admission');
+        setLink('public-hero-secondary',slide.secondaryLabel||'Download App',slide.secondaryUrl||'/?install=app');
+        const image=imageFor(slide)||site.logoDataUrl||'/assets/toss-mark.png';const stage=byId('public-hero-stage');const stageImage=byId('public-hero-image');
+        if(stage&&stageImage){if((slide.imageFit||'contain')==='cover'){stage.style.backgroundImage=`linear-gradient(rgba(3,16,12,${Number(slide.overlay??38)/100}),rgba(3,16,12,${Number(slide.overlay??38)/100})),url("${image}")`;stage.style.backgroundSize='cover';stage.style.backgroundPosition='center';stageImage.style.opacity='0'}else{stage.style.backgroundImage='none';stageImage.src=image;stageImage.style.opacity='1';stageImage.style.objectFit='contain'}}
+        if(dots)[...dots.children].forEach((button,buttonIndex)=>button.classList.toggle('active',buttonIndex===index));
+      };
+      if(dots){dots.innerHTML='';dots.hidden=activeSlides.length<=1;if(activeSlides.length>1)activeSlides.forEach((_,index)=>{const button=document.createElement('button');button.type='button';button.setAttribute('aria-label',`Show Hero Slide ${index+1}`);button.addEventListener('click',()=>renderSlide(index));dots.appendChild(button)})}
+      renderSlide(0);
+      if(site.heroAutoplay!==false&&activeSlides.length>1)setInterval(()=>renderSlide((slideIndex+1)%activeSlides.length),Math.max(2,Number(site.heroInterval||5))*1000);
+      const campusProfileSection=byId('campus-profile-v56');
+      if(campusProfileSection){
+        campusProfileSection.hidden=campus.campusPageEnabled===false;
+        setText('campus-why-title-v56',campus.campusWhyTitle||'Why Our Campus?');
+        setText('campus-why-subtitle-v56',campus.campusTagline||campus.about||'');
+        setText('campus-profile-location-v56',[campus.city,campus.country].filter(Boolean).join(', '));
+        setText('campus-structure-title-v56',campus.campusStructureTitle||'Our School Structure');
+        setText('campus-structure-text-v56',campus.campusStructureText||'');
+        setText('campus-structure-note-v56',campus.campusStructureNote||campus.address||'');
+        const whyGrid=byId('campus-why-grid-v56');
+        if(whyGrid){const icons=['▣','👩‍🏫','✓','◎'];whyGrid.innerHTML=[1,2,3,4].map((n,index)=>`<article class="campus-why-card-v56"><span class="campus-why-icon-v56">${icons[index]}</span><h3>${esc(campus[`campusHighlight${n}Title`]||`Campus Feature ${n}`)}</h3><p>${esc(campus[`campusHighlight${n}Text`]||'')}</p></article>`).join('');}
+      }
+      const functionSection=byId('function-boxes'),functionTrack=byId('function-boxes-track');
+      const functionRows=(Array.isArray(site.functionBoxes)?site.functionBoxes:[]).filter((item)=>item.enabled!==false).sort((a,b)=>Number(a.order||0)-Number(b.order||0));
+      setText('function-section-title',site.functionSectionTitle||'School Software Functions');setText('function-section-text',site.functionSectionText||'');
+      if(functionSection&&functionTrack&&functionRows.length){functionSection.hidden=panelById.get('functionBoxes')?.visible===false;functionTrack.innerHTML=functionRows.map((item)=>{const picture=media.get(String(item.imageMediaId||''));const image=picture?.dataUrl;return '<article class="public-function-card" data-theme="'+esc(item.theme||'green')+'">'+(image?'<img src="'+image+'" alt="'+esc(item.title||'School Function')+'">':'<span class="public-function-icon">'+esc(item.icon||'⭐')+'</span>')+'<h3>'+esc(item.title||'School Function')+'</h3><p>'+esc(item.description||'')+'</p>'+(item.buttonLabel?'<a href="'+esc(schoolify(item.buttonUrl||'#'))+'">'+esc(item.buttonLabel)+'</a>':'')+'</article>'}).join('');const functionControls=byId('function-slider-controls'),functionPrev=byId('function-prev'),functionNext=byId('function-next');const functionStep=()=>{const first=functionTrack.querySelector('.public-function-card');return first?first.getBoundingClientRect().width+14:Math.max(220,Number(site.functionCardWidth||260))+14};const functionMax=()=>Math.max(0,functionTrack.scrollWidth-functionTrack.clientWidth);const updateFunctionControls=()=>{if(functionControls)functionControls.hidden=functionMax()<4};const moveFunctions=(direction)=>{const max=functionMax();if(max<4)return;const next=direction>0?(functionTrack.scrollLeft>=max-4?0:Math.min(max,functionTrack.scrollLeft+functionStep())):(functionTrack.scrollLeft<=4?max:Math.max(0,functionTrack.scrollLeft-functionStep()));functionTrack.scrollTo({left:next,behavior:'smooth'})};functionPrev?.addEventListener('click',()=>moveFunctions(-1));functionNext?.addEventListener('click',()=>moveFunctions(1));requestAnimationFrame(updateFunctionControls);window.addEventListener('resize',updateFunctionControls,{passive:true});if(site.functionAutoplay!==false&&functionRows.length>1){setInterval(()=>{if(document.visibilityState==='visible')moveFunctions(1)},Math.max(2,Number(site.functionInterval||4))*1000)}}else if(functionSection){functionSection.hidden=true}
+      const renderPeople=(sectionId,trackId,records,type)=>{
+        const section=byId(sectionId),track=byId(trackId);if(!section||!track)return;
+        const rows=(Array.isArray(records)?records:[]).filter((item)=>item.enabled!==false).sort((a,b)=>Number(a.order||0)-Number(b.order||0));
+        if(!rows.length){section.hidden=true;return}section.hidden=panelById.get(type)?.visible===false;track.innerHTML=rows.map((item)=>{const picture=media.get(String(item.photoMediaId||''));const image=picture?.dataUrl;const detail=type==='positions'?`${esc(item.exam||'')} · ${esc(item.percentage||'')}`:`${esc(item.achievement||'')} · ${esc(item.marks||'')}`;return '<article class="public-person-card">'+(image?'<img src="'+image+'" alt="'+esc(item.name||'Student')+'">':'<div class="photo-placeholder">🎓</div>')+'<h3>'+esc(item.name||'Student')+'</h3><p>'+esc(item.className||'')+'</p><strong>'+esc(type==='positions'?(item.position||'Position'):(item.achievement||'Top Student'))+'</strong><p>'+detail+'</p></article>'}).join('')
+      };
+      renderPeople('top-students','top-students-track',site.topStudents,'topStudents');
+      renderPeople('positions','positions-track',site.positions,'positions');
+      const gallery=byId('gallery'),galleryGrid=byId('public-gallery-grid');
+      const galleryItems=(Array.isArray(site.galleryMediaIds)?site.galleryMediaIds:[]).map((id)=>media.get(String(id))).filter(Boolean);
+      if(gallery&&galleryGrid&&galleryItems.length){gallery.hidden=panelById.get('gallery')?.visible===false;galleryGrid.style.gridTemplateColumns=`repeat(${Math.min(6,Math.max(2,Number(site.galleryColumns||4)))},minmax(0,1fr))`;galleryGrid.innerHTML=galleryItems.map((item)=>'<figure><img src="'+item.dataUrl+'" alt="'+esc(item.altText||'School Picture')+'"><figcaption>'+esc(item.altText||item.fileName||'School Picture')+'</figcaption></figure>').join('')}else if(gallery){gallery.hidden=true}
+      const customContainer=byId('custom-public-panels');
+      if(customContainer){customContainer.innerHTML=panels.filter((panel)=>panel.custom&&panel.visible!==false).map((panel)=>{const image=media.get(String(panel.imageMediaId||''));return '<section class="custom-public-panel" data-public-custom="'+esc(panel.id)+'"><div class="custom-public-panel-inner"><div><h2>'+esc(panel.heading||panel.label||'School Information')+'</h2><p>'+esc(panel.body||panel.description||'')+'</p>'+(panel.buttonLabel?'<a href="'+esc(schoolify(panel.buttonUrl||'#'))+'">'+esc(panel.buttonLabel)+'</a>':'')+'</div>'+(image?'<img src="'+image.dataUrl+'" alt="'+esc(image.altText||panel.label||'School Picture')+'">':'')+'</div></section>'}).join('')}
+      const main=document.querySelector('main');if(main&&panels.length){const sections=[...main.children];const order=new Map(panels.map((panel,index)=>[panel.id,index]));sections.sort((a,b)=>(order.get(a.dataset.panel)??999)-(order.get(b.dataset.panel)??999)).forEach((section)=>main.appendChild(section))}
+      document.querySelectorAll('a[href^="/login"],a[href^="/auth"],a[href^="/visitor"]').forEach((anchor)=>{anchor.href=schoolify(anchor.getAttribute('href'))});
+      window.dispatchEvent(new CustomEvent('toss:homepage-live',{detail:{version:'Anjum-6.13',schoolId}}));
+    }catch(error){console.warn('TOSS public website live settings could not load.',error)}
+  })();
+  </script>
+  <script>
+  (function(){
+    const RELEASE='Anjum-6.13';let deferredInstallPrompt=null;const modal=document.getElementById('install-modal');const status=document.getElementById('install-status');const help=document.getElementById('install-help');const installLinks=[...document.querySelectorAll('[data-install-app]')];
+    const isStandalone=()=>window.matchMedia('(display-mode: standalone)').matches||window.navigator.standalone===true;const isIOS=()=>/iphone|ipad|ipod/i.test(navigator.userAgent);const isAndroid=()=>/android/i.test(navigator.userAgent);
+    function openModal(message,html){status.textContent=message;help.innerHTML=html||'';modal.hidden=false;document.body.style.overflow='hidden'}function closeModal(){modal.hidden=true;document.body.style.overflow=''}
+    async function registerInstallWorker(){if(!('serviceWorker'in navigator))return null;try{return await navigator.serviceWorker.register('/sw.js',{scope:'/',updateViaCache:'none'})}catch(e){return null}}
+    async function requestInstall(event){event.preventDefault();await registerInstallWorker();if(isStandalone()){openModal('The TOSS app is already installed.','<p>You can open it from your Home Screen, Start Menu or desktop.</p>');return}if(deferredInstallPrompt){deferredInstallPrompt.prompt();const choice=await deferredInstallPrompt.userChoice.catch(()=>({outcome:'dismissed'}));openModal(choice.outcome==='accepted'?'App installation started.':'Installation was not completed.','<p>You may use the Download App button again whenever you are ready.</p>');deferredInstallPrompt=null;return}if(isIOS()){openModal('Install on iPhone or iPad','<ol class="install-steps"><li>Open this page in Safari.</li><li>Tap the Share button.</li><li>Choose <strong>Add to Home Screen</strong>.</li><li>Tap <strong>Add</strong>.</li></ol>')}else if(isAndroid()){openModal('Install on Android','<ol class="install-steps"><li>Open this page in Chrome.</li><li>Tap the three-dot menu.</li><li>Choose <strong>Install app</strong> or <strong>Add to Home screen</strong>.</li></ol>')}else{openModal('Install on this computer','<ol class="install-steps"><li>Open this page in Chrome or Microsoft Edge.</li><li>Use the install icon in the address bar.</li><li>Choose <strong>Install The One School System</strong>.</li></ol>')}}
+    window.addEventListener('beforeinstallprompt',event=>{event.preventDefault();deferredInstallPrompt=event});window.addEventListener('appinstalled',()=>{deferredInstallPrompt=null;openModal('TOSS School App installed successfully.','<p>The app is now available from your Home Screen, Start Menu or desktop.</p>')});installLinks.forEach(link=>link.addEventListener('click',requestInstall));document.querySelectorAll('[data-close-install]').forEach(button=>button.addEventListener('click',closeModal));modal.addEventListener('click',event=>{if(event.target===modal)closeModal()});document.addEventListener('keydown',event=>{if(event.key==='Escape'&&!modal.hidden)closeModal()});window.addEventListener('load',()=>{void registerInstallWorker();if(new URLSearchParams(location.search).get('install')==='app')setTimeout(()=>installLinks[0]?.click(),450)});
+  })();
+  </script>
+<script src="../toss-whatsapp-birthday.js"></script>
+<script src="toss-birthday-admin-permission.js"></script>
+</body>
+</html>
