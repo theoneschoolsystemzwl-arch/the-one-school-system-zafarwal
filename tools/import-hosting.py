@@ -53,22 +53,43 @@ def restore(root, entry):
             dest.parent.mkdir(parents=True, exist_ok=True)
             dest.write_bytes(data)
             return
-    for url in urls:
-        try:
-            with urlopen(ORIGIN + "/" + url, timeout=40) as response:
-                content = response.read()
-        except HTTPError as error:
-            if error.code != 404:
-                continue
-            content = error.read()
-        except OSError:
-            continue
-        if verify(content, entry["hash"]):
-            dest = root / path
-            dest.parent.mkdir(parents=True, exist_ok=True)
-            dest.write_bytes(content)
-            return
-    raise ValueError("Cannot verify hosted file: " + path)
+    attempts = []
+    # Try both official Hosting domains and the raw gzip representation;
+    # the manifest contains SHA256 hashes of compressed deployment bytes.
+    for origin in (ORIGIN, f"https://{SITE}.firebaseapp.com"):
+        for url in dict.fromkeys(urls):
+            for encoding in ("gzip", "identity"):
+                target = origin + "/" + url
+                try:
+                    request = Request(target, headers={"Accept-Encoding": encoding, "Cache-Control": "no-cache"})
+                    with urlopen(request, timeout=25) as response:
+                        raw = response.read()
+                        status = response.status
+                        final_url = response.geturl()
+                        content_encoding = response.headers.get("Content-Encoding", "")
+                except HTTPError as error:
+                    status = error.code
+                    final_url = error.geturl()
+                    content_encoding = error.headers.get("Content-Encoding", "")
+                    raw = error.read()
+                    if status != 404:
+                        attempts.append((target, status))
+                        continue
+                except OSError as error:
+                    attempts.append((target, type(error).__name__))
+                    continue
+                raw_match = hashlib.sha256(raw).hexdigest() == entry["hash"]
+                try:
+                    content = gzip.decompress(raw) if content_encoding.lower() == "gzip" or raw.startswith(b"\x1f\x8b") else raw
+                except (OSError, EOFError):
+                    continue
+                if raw_match or verify(content, entry["hash"]):
+                    dest = root / path
+                    dest.parent.mkdir(parents=True, exist_ok=True)
+                    dest.write_bytes(content)
+                    return
+                attempts.append((target, status, final_url, content_encoding, len(content)))
+    raise ValueError("Cannot verify hosted file: " + path + "; attempts: " + repr(attempts))
 
 
 def convert(config):
