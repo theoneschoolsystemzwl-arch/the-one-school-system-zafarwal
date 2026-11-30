@@ -57,7 +57,7 @@ jobs:
             git push origin HEAD:main
           fi
   publish:
-    if: github.ref == 'refs/heads/main' && ((github.event_name == 'push' && !contains(github.event.head_commit.message, '[recover-hosting]')) || inputs.operation == 'preview')
+    if: github.ref == 'refs/heads/main' && ((github.event_name == 'push' && !contains(github.event.head_commit.message, '[recover-hosting]') && !contains(github.event.head_commit.message, '[darman-preview]')) || inputs.operation == 'preview')
     runs-on: ubuntu-latest
     permissions:
       contents: read
@@ -98,3 +98,24 @@ jobs:
       - name: Promote tested preview to live
         if: github.event_name == 'push'
         run: npx --yes firebase-tools@15.22.1 hosting:clone "the-one-school-system-zafarwal:check-${GITHUB_SHA:0:12}" the-one-school-system-zafarwal:live --project the-one-school-system-zafarwal --non-interactive
+
+  darman-preview:
+    if: github.ref == 'refs/heads/main' && github.event_name == 'push' && contains(github.event.head_commit.message, '[darman-preview]')
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@v4
+      - name: Authenticate using existing school Hosting authorization
+        id: auth
+        uses: google-github-actions/auth@v2
+        with:
+          workload_identity_provider: projects/593201780780/locations/global/workloadIdentityPools/school-github/providers/github-main
+          service_account: school-hosting-deploy@the-one-school-system-zafarwal.iam.gserviceaccount.com
+          token_format: access_token
+      - name: Deploy and validate Darman CSS-only preview
+        env:
+          HOSTING_TOKEN: ${{ steps.auth.outputs.access_token }}
+        run: python3 tools/preview-darman-theme.py
