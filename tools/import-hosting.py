@@ -115,13 +115,14 @@ def main():
     config = convert(details.get("config", {}))
     # Hosting serves this reserved initialization URL dynamically, ahead of
     # uploaded files. Verify the active site's generated config independently.
-    generated = [f for f in files if f["path"].lstrip("/") == "__/firebase/init.js"]
+    generated_paths = {"__/firebase/init.js", "__/firebase/init.json"}
+    generated = [f for f in files if f["path"].lstrip("/") in generated_paths]
     if generated:
         with urlopen(ORIGIN + "/__/firebase/init.json", timeout=40) as response:
             init = json.load(response)
         if init.get("projectId") != SITE:
             raise ValueError("Generated Firebase configuration points to the wrong project")
-    recoverable = [f for f in files if f["path"].lstrip("/") != "__/firebase/init.js"]
+    recoverable = [f for f in files if f["path"].lstrip("/") not in generated_paths]
     if not recoverable:
         raise ValueError("No application files in Hosting manifest")
     with tempfile.TemporaryDirectory(dir=".") as temp:
