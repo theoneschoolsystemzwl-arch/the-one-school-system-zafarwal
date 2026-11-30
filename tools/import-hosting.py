@@ -193,6 +193,37 @@ def main():
             if failures:
                 for failure in failures:
                     print(failure, flush=True)
+                if current() != version:
+                    raise ValueError("Live release changed during import")
+                # Preserve a source-only checkpoint without modifying the main
+                # deployment directory or claiming a complete Hosting baseline.
+                checkpoint = Path("recovery-source")
+                if checkpoint.exists():
+                    raise ValueError("Recovery checkpoint already exists")
+                checkpoint.mkdir()
+                verified = []
+                saved = []
+                for entry in recoverable:
+                    path = entry["path"].lstrip("/")
+                    source = root / path
+                    if not source.is_file():
+                        continue
+                    verified.append(path)
+                    if source.suffix.lower() in {".js", ".mjs", ".css", ".html", ".json", ".webmanifest", ".txt"} and not path.startswith("assets/"):
+                        dest = checkpoint / "public" / path
+                        dest.parent.mkdir(parents=True, exist_ok=True)
+                        dest.write_bytes(source.read_bytes())
+                        saved.append(path)
+                (checkpoint / "inventory.json").write_text(json.dumps({
+                    "status": "PARTIAL_SOURCE_ONLY_NOT_DEPLOYABLE",
+                    "version": version,
+                    "verified_paths": sorted(verified),
+                    "saved_source_paths": sorted(saved),
+                    "unverified_paths": sorted(set(e["path"].lstrip("/") for e in recoverable) - set(verified)),
+                    "generated_reserved_urls": sorted(e["path"] for e in generated)
+                }, indent=2) + "\n")
+                (checkpoint / "original-hosting-config.json").write_text(json.dumps(config, indent=2) + "\n")
+                print(f"Preserved {len(saved)} verified source files; no images or database records copied to checkpoint", flush=True)
                 raise ValueError(f"{len(failures)} of {len(recoverable)} application files could not be verified; live site unchanged.")
         if current() != version:
             raise ValueError("Live release changed during import")

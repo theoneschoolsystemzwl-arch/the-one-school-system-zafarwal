@@ -37,6 +37,16 @@ jobs:
         env:
           HOSTING_TOKEN: ${{ steps.auth.outputs.access_token }}
         run: python3 tools/import-hosting.py
+      - name: Save partial source checkpoint to a non-deploying branch
+        if: failure()
+        run: |
+          if [ -f recovery-source/inventory.json ]; then
+            git config user.name github-actions[bot]
+            git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+            git add -- recovery-source
+            git commit -m 'Save verified source checkpoint; not a release'
+            git push origin "HEAD:refs/heads/recovery/verified-source-${GITHUB_RUN_ID}"
+          fi
       - name: Save the verified snapshot
         run: |
           git config user.name github-actions[bot]
