@@ -22072,3 +22072,12 @@ html[data-theme] .admission-premium-workspace .parent-linked-student-summary{
 }
 
 .document-viewer{margin-top:16px;padding:12px;border:1px solid rgba(128,128,128,.3);border-radius:10px}.document-viewer.hidden{display:none}.document-viewer-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:10px}.document-viewer-head button{cursor:pointer}
+
+/* Darman-inspired visual-only preview; no functional or data changes. */
+:root{--d-green:#0b624b;--d-deep:#073c31;--d-gold:#dfb84e;--d-gold2:#f5df9f;--d-mint:#e7f5ee;--d-paper:#f6f9f5;--d-ink:#18322e;--d-muted:#73847c;--d-line:#e3eae2;--d-shadow:0 12px 35px rgba(10,70,52,.08);}
+.app-shell{background:var(--d-paper);--navy:var(--d-deep);--navy-soft:var(--d-green);--blue:var(--d-green);--border:var(--d-line);--muted:var(--d-muted);--shadow:var(--d-shadow)}
+.app-shell .sidebar{background:var(--d-deep)!important;color:#fff}
+.app-shell .sidebar-nav a.active,.app-shell .sidebar-nav a:hover{background:var(--d-green)!important;color:white!important;border-color:var(--d-gold)!important}
+.app-shell .app-main,.app-shell .dashboard-content{background:var(--d-paper)!important}
+.app-shell :is(.dashboard-panels .panel,.module-card:not(.featured)){background:white;border-color:var(--d-line);border-radius:20px;box-shadow:var(--d-shadow);color:var(--d-ink)}
+.app-shell .dashboard-period-tabs button.active{background:var(--d-green)!important;color:white!important;border-color:var(--d-green)!important}
