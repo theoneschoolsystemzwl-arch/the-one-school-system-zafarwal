@@ -9,7 +9,7 @@ on:
         options: [import, preview]
   push:
     branches: [main]
-    paths: ['public/**', 'firebase.json']
+    paths: ['public/**', 'firebase.json', '.github/workflows/hosting.yml']
 permissions:
   contents: read
 concurrency:
@@ -17,13 +17,15 @@ concurrency:
   cancel-in-progress: false
 jobs:
   restore:
-    if: github.event_name == 'workflow_dispatch' && inputs.operation == 'import' && github.ref == 'refs/heads/main'
+    if: github.ref == 'refs/heads/main' && ((github.event_name == 'workflow_dispatch' && inputs.operation == 'import') || (github.event_name == 'push' && contains(github.event.head_commit.message, '[recover-hosting]')))
     runs-on: ubuntu-latest
     permissions:
       contents: write
       id-token: write
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: main
       - name: Authenticate for the school site
         id: auth
         uses: google-github-actions/auth@v2
@@ -45,7 +47,7 @@ jobs:
             git push origin HEAD:main
           fi
   publish:
-    if: github.ref == 'refs/heads/main' && (github.event_name == 'push' || inputs.operation == 'preview')
+    if: github.ref == 'refs/heads/main' && ((github.event_name == 'push' && !contains(github.event.head_commit.message, '[recover-hosting]')) || inputs.operation == 'preview')
     runs-on: ubuntu-latest
     permissions:
       contents: read
