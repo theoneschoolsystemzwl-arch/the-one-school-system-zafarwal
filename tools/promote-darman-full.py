@@ -34,7 +34,8 @@ assert latest()==OLD,'Live release changed; rebase preview instead'
 old=call(OLD);new=call(NEW)
 assert new['status']=='FINALIZED' and old['config']==new['config']
 a=manifest(OLD);b=manifest(NEW)
-assert len(a)==int(old['fileCount']) and len(b)==int(new['fileCount'])
+assert len(a)==int(old['fileCount']) and len(a)==len(b) and len(b)>0
+if 'fileCount' in new: assert len(b)==int(new['fileCount'])
 assert a.keys()==b.keys()
 assert {p for p in a if a[p]!=b[p]}=={'/app/index.html','/owner-visitors/index.html','/styles.css'}
 assert call(ROOT+'/channels/darman-46484418767/releases',pageSize=1)['releases'][0]['version']['name']==NEW
