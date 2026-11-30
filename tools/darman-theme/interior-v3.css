@@ -1,0 +1,42 @@
+/* Darman Interior V3 — targeted screen presentation, no functionality changes. */
+@media screen {
+html:has(#root .app-shell) {
+ --toss-page-bg:#f6f9f5!important;--toss-card-bg:#fff!important;--toss-input-bg:#fff!important;--toss-button-bg:#dfb84e!important;--toss-accent:#0b624b!important;--toss-text:#18322e!important;--toss-muted:#536e63!important;
+}
+html #root .app-shell{
+ --theme-bg:#f6f9f5!important;--theme-bg-2:#edf5ef!important;--theme-surface:#fff!important;--theme-surface-2:#e7f5ee!important;--theme-sidebar:#073c31!important;--theme-sidebar-2:#0b624b!important;--theme-accent:#0b624b!important;--theme-accent-2:#dfb84e!important;--theme-text:#18322e!important;--theme-muted:#536e63!important;--theme-border:#d6e5d9!important;--theme-input:#fff!important;--theme-soft:#e7f5ee!important;--theme-on-accent:#fff!important;--theme-sidebar-text:#fff!important;--theme-sidebar-muted:#d5eee2!important;
+ --toss-page-bg:#f6f9f5!important;--toss-card-bg:#fff!important;--toss-input-bg:#fff!important;--toss-button-bg:#dfb84e!important;--toss-accent:#0b624b!important;--toss-text:#18322e!important;--toss-muted:#536e63!important;
+ --toss-led-bg:#f6f9f5!important;--toss-led-bg-2:#edf5ef!important;--toss-led-panel:#fff!important;--toss-led-panel-2:#e7f5ee!important;--toss-led-panel-3:#f4f9f5!important;--toss-led-input:#fff!important;--toss-led-text:#18322e!important;--toss-led-muted:#536e63!important;--toss-led-gold:#dfb84e!important;--toss-led-gold-soft:#946e27!important;--toss-led-gold-line:#dfb84e88!important;--toss-led-line:#d6e5d9!important;
+ --toss-unified-bg:#f6f9f5!important;--toss-unified-surface:#fff!important;--toss-unified-surface-2:#e7f5ee!important;--toss-unified-text:#18322e!important;--toss-unified-muted:#536e63!important;--toss-unified-border:#d6e5d9!important;--toss-unified-gold:#dfb84e!important;--toss-unified-gold-soft:#946e27!important;
+ --panel:#fff!important;--panel-soft:#e7f5ee!important;--panel-bg:#fff!important;--text:#18322e!important;--muted:#536e63!important;--border:#d6e5d9!important;--line:#d6e5d9!important;--input:#fff!important;--card-bg:#fff!important;--text-color:#18322e!important;--soft-bg:#e7f5ee!important;--input-bg:#fff!important;
+ color-scheme:light!important;background:#f6f9f5!important;color:#18322e!important;
+}
+html #root .app-shell :is(.app-main,.dashboard-content,.owner-home-launcher-page,.admin-home-launcher-page,.page-content,.module-content){background:#f6f9f5!important;color:#18322e!important}
+html #root .app-shell :is(.app-topbar,.app-sidebar,.owner-control-sidebar,.sidebar-brand,.sidebar-footer,.owner-sidebar-footer){background:#073c31!important;color:#fff!important;border-color:#dfb84e!important;box-shadow:none!important}
+html #root .app-shell :is(.sidebar-brand,.sidebar-footer,.owner-sidebar-footer) :is(strong,span,small){color:#f5df9f!important;text-shadow:none!important}
+html #root .app-shell .sidebar-nav :is(a,.owner-nav-item,.owner-home-sidebar-button,.admin-home-sidebar-button){background:#0e4b3c!important;color:#fff!important;border:1px solid #6f947b!important;border-radius:11px!important;box-shadow:none!important;text-shadow:none!important}
+html #root .app-shell .sidebar-nav :is(a,.owner-nav-item,.owner-home-sidebar-button,.admin-home-sidebar-button):is(.active,:hover,[aria-current=page]){background:#0b624b!important;color:#fff!important;border-color:#dfb84e!important;box-shadow:none!important}
+html #root .app-shell .sidebar-nav :is(a,.owner-nav-item) :is(.owner-nav-label,.owner-nav-serial,strong,small){color:#fff!important;text-shadow:none!important;box-shadow:none!important}
+html #root .app-shell .sidebar-nav .owner-nav-serial{background:#174e3f!important;border-color:#dfb84e!important;color:#f5df9f!important}
+html #root .app-shell .sidebar-nav .owner-nav-led{background:#dfb84e!important;box-shadow:none!important}
+html #root .app-shell :is(.owner-home-hero,.admin-home-hero){background:linear-gradient(125deg,#0b624b,#073e34 67%,#082e2b)!important;color:white!important;border:1px solid #dfb84e!important;border-radius:22px!important;box-shadow:0 12px 35px #0b624b28!important}
+html #root .app-shell :is(.owner-home-hero,.admin-home-hero) :is(h1,h2,p,.section-label){color:#fff!important;text-shadow:none!important}
+html #root .app-shell :is(.owner-home-hero,.admin-home-hero) .section-label{color:#f5df9f!important}
+html #root .app-shell :is(.owner-home-command,.admin-home-command,.owner-home-favorites,.admin-home-quick-access,.owner-home-group,.admin-home-group){background:#fffdf8!important;color:#18322e!important;border:1px solid #e8d8b5!important;border-radius:17px!important;box-shadow:0 5px 18px #0b624b0c!important}
+html #root .app-shell :is(.owner-home-group-head,.admin-home-group-head,.admin-home-quick-head) :is(h2,h3,strong,span){color:#073c31!important;text-shadow:none!important}
+html #root .app-shell :is(.home-module-card,.home-module-link,.home-module-static,.admin-home-module-card,.admin-home-module-link,.admin-home-quick-card,.owner-home-favorite-chip){background:#fff!important;color:#18322e!important;border:1px solid #d6e5d9!important;border-radius:17px!important;box-shadow:0 6px 18px #0b624b12!important;text-shadow:none!important}
+html #root .app-shell :is(.home-module-card,.home-module-link,.admin-home-module-card,.admin-home-quick-card):hover{background:#e7f5ee!important;border-color:#dfb84e!important}
+html #root .app-shell :is(.home-module-copy,.home-module-copy-no-icon,.admin-home-module-copy) :is(strong,b,h3,span,small,p){color:#18322e!important;text-shadow:none!important}
+html #root .app-shell :is(.home-module-icon,.admin-home-module-icon){background:#e7f5ee!important;color:#0b624b!important;border-color:#dfb84e!important;box-shadow:none!important}
+html #root .app-shell :is(.owner-home-search,.admin-home-search){background:#fff!important;color:#18322e!important;border-color:#d6e5d9!important;box-shadow:none!important}
+html #root .app-shell :is(.page-header,.page-heading,.dashboard-command-bar,.panel-heading) :is(h1,h2,h3,p){color:#18322e!important;text-shadow:none!important}
+html #root .app-shell :is(.panel,.form-panel,.table-panel,.modal-card,.modal-content,.module-card:not(.featured),.dashboard-panels .panel){background:#fff!important;color:#18322e!important;border-color:#d6e5d9!important;border-radius:17px!important;box-shadow:0 6px 18px #0b624b12!important}
+html #root .app-shell :is(.panel,.form-panel,.table-panel,.modal-card,.modal-content,.module-card:not(.featured)) > :is(h1,h2,h3,h4,p){color:#18322e!important;text-shadow:none!important}
+html #root .app-shell :is(.primary-button,.dashboard-period-tabs button.active,.home-save-settings-button){background:#0b624b!important;color:#fff!important;border-color:#dfb84e!important;border-radius:11px!important;box-shadow:none!important}
+html #root .app-shell :is(.secondary-button,.table-button,.dashboard-period-tabs button:not(.active)){background:#fff9e8!important;color:#073c31!important;border-color:#dfb84e!important;border-radius:11px!important;box-shadow:none!important}
+html #root .app-shell :is(input:not([type=checkbox]):not([type=radio]):not([type=color]):not([type=range]),select,textarea){background:#fff!important;color:#18322e!important;border-color:#d6e5d9!important;border-radius:11px!important}
+html #root .app-shell :is(input,select,textarea,button,a):focus-visible{outline-color:#dfb84e!important}
+html #root .app-shell :is(.table-panel,.data-table) th{background:#e7f5ee!important;color:#073c31!important;border-color:#d6e5d9!important}
+html #root .app-shell :is(.table-panel,.data-table) td{border-color:#d6e5d9!important}
+html #root .app-shell .app-topbar :is(.primary-button,.secondary-button){color:#fff!important;background:#0b624b!important;border-color:#dfb84e!important}
+}
