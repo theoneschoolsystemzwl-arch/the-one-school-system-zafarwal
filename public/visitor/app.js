@@ -4,8 +4,8 @@ import { getFirestore, doc as rawDoc, getDoc, getDocs, setDoc, collection as raw
 
 const config={apiKey:'AIzaSyAPl_jPrJLNXrpw5UK77xn8Ak8dQcSN7fY',authDomain:'the-one-school-system-zafarwal.firebaseapp.com',projectId:'the-one-school-system-zafarwal',storageBucket:'the-one-school-system-zafarwal.firebasestorage.app',messagingSenderId:'593201780780',appId:'1:593201780780:web:948a0d3ac078caebaad989'};
 const app=initializeApp(config),auth=getAuth(app),db=getFirestore(app);
-const q0=new URLSearchParams(location.search);const requestedSchool=String(q0.get('school')||localStorage.getItem('toss:active-school-id')||'SCH-001').toUpperCase();const schoolId=/^SCH-\d{3,}$/.test(requestedSchool)?requestedSchool:'SCH-001';localStorage.setItem('toss:active-school-id',schoolId);
-const scoped=(parts)=>schoolId==='SCH-001'?parts:['schools',schoolId,...parts];const doc=(base,...parts)=>rawDoc(db,...scoped([base,...parts]));const collection=(base,...parts)=>rawCollection(db,...scoped([base,...parts]));
+const q0=new URLSearchParams(location.search);const schoolId='SCH-001';localStorage.setItem('toss:active-school-id',schoolId);if(q0.has('school')){const url=new URL(location.href);url.searchParams.delete('school');history.replaceState(history.state,'',url.pathname+url.search+url.hash);}
+const scoped=(parts)=>parts;const doc=(base,...parts)=>rawDoc(db,...scoped([base,...parts]));const collection=(base,...parts)=>rawCollection(db,...scoped([base,...parts]));
 const OWNER_WHATSAPP='';
 let currentUser=null,profile=null,appsStop=null,messagesStop=null,childSerial=0,registrationInProgress=false,wrongAttempts=0;
 const $=s=>document.querySelector(s),all=s=>[...document.querySelectorAll(s)],clean=v=>String(v??'').trim(),mobile=v=>String(v??'').replace(/\D/g,''),esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
