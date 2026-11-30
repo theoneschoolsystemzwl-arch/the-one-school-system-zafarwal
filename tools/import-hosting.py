@@ -38,9 +38,14 @@ def verify(content, expected):
         for memory in (8, 9, 7, 6, 5, 4, 3, 2, 1):
             compressor = zlib.compressobj(level, zlib.DEFLATED, 31, memory)
             encoded = compressor.compress(content) + compressor.flush()
-            for platform in (3, 0, 255, 7, 19):
-                if hashlib.sha256(encoded[:9] + bytes([platform]) + encoded[10:]).hexdigest() == expected:
-                    return True
+            # Confirmed against the deployed modules/types.js hash: a valid
+            # gzip member uses XFL=2 and OS=10. These metadata bytes do not
+            # change its uncompressed contents.
+            for xfl in dict.fromkeys((encoded[8], 2, 0, 4)):
+                for platform in (10, 3, 0, 255, 7, 19):
+                    candidate = encoded[:8] + bytes([xfl, platform]) + encoded[10:]
+                    if hashlib.sha256(candidate).hexdigest() == expected:
+                        return True
     # The Firebase CLI uses Node's zlib, which can differ from Python's
     # linked zlib implementation. Try the CLI-compatible gzip encoder.
     if shutil.which("node"):
