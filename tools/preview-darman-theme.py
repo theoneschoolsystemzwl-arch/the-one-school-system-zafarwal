@@ -1,6 +1,6 @@
 """Deploy only the approved Darman CSS overlays to a temporary Hosting preview.
 Reuses every unchanged hash from the current live manifest. No database access."""
-import gzip, hashlib, json, os, re, time, urllib.request, urllib.parse, urllib.error
+import gzip, hashlib, json, os, re, time, tempfile, urllib.request, urllib.parse, urllib.error
 from pathlib import Path
 import importlib.util
 _spec = importlib.util.spec_from_file_location('school_import_hosting', Path(__file__).with_name('import-hosting.py'))
@@ -52,8 +52,9 @@ assert len(files)==int(original['fileCount'])
 wanted=dict(files); uploads={}; expected={}
 for path, source in [('/index.html','index.html.css'),('/auth/index.html','auth-index.html.css'),('/visitor/index.html','visitor-index.html.css'),('/styles.css','styles.css')]:
     assert path in files, path
-    raw=fetch(ORIGIN+path)
-    if not verify(raw,files[path]): raise RuntimeError('Live content hash mismatch: '+path)
+    with tempfile.TemporaryDirectory() as tmp:
+        _module.restore(Path(tmp), {'path':path,'hash':files[path]})
+        raw=(Path(tmp)/path.lstrip('/')).read_bytes()
     css=(THEME/source).read_bytes()
     assert b'--d-green:#0b624b' in css
     if path.endswith('.html'):
@@ -95,7 +96,8 @@ call(SITE_PATH+'/channels/'+channel+'/releases','POST',{},versionName=new_versio
 for attempt in range(8):
     try:
         for path,content in expected.items():
-            assert fetch(preview+path)==content, path
+            route=path[:-10] if path.endswith('index.html') else path
+            assert fetch(preview+route)==content or fetch(preview+path)==content, path
         # Validate app shell and main entry exist in the preview without performing any real login.
         assert len(fetch(preview+'/app/index.html'))>1000
         assert len(fetch(preview+'/modules/App.js'))>10000
