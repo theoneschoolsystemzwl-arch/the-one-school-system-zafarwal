@@ -57,7 +57,7 @@ jobs:
             git push origin HEAD:main
           fi
   publish:
-    if: github.ref == 'refs/heads/main' && ((github.event_name == 'push' && !contains(github.event.head_commit.message, '[recover-hosting]') && !contains(github.event.head_commit.message, '[darman-preview]') && !contains(github.event.head_commit.message, '[darman-promote]') && !contains(github.event.head_commit.message, '[darman-full-preview]') && !contains(github.event.head_commit.message, '[darman-full-promote]') && !contains(github.event.head_commit.message, '[darman-interior]') && !contains(github.event.head_commit.message, '[app-view]')) || inputs.operation == 'preview')
+    if: github.ref == 'refs/heads/main' && ((github.event_name == 'push' && !contains(github.event.head_commit.message, '[recover-hosting]') && !contains(github.event.head_commit.message, '[darman-preview]') && !contains(github.event.head_commit.message, '[darman-promote]') && !contains(github.event.head_commit.message, '[darman-full-preview]') && !contains(github.event.head_commit.message, '[darman-full-promote]') && !contains(github.event.head_commit.message, '[darman-interior]') && !contains(github.event.head_commit.message, '[app-view]') && !contains(github.event.head_commit.message, '[restore-original-design]')) || inputs.operation == 'preview')
     runs-on: ubuntu-latest
     permissions:
       contents: read
@@ -226,3 +226,24 @@ jobs:
         env:
           HOSTING_TOKEN: ${{ steps.auth.outputs.access_token }}
         run: python3 tools/deploy-app-view.py
+
+  restore-original-design:
+    if: github.ref == 'refs/heads/main' && github.event_name == 'push' && contains(github.event.head_commit.message, '[restore-original-design]')
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@v4
+      - name: Authenticate school Hosting only
+        id: auth
+        uses: google-github-actions/auth@v2
+        with:
+          workload_identity_provider: projects/593201780780/locations/global/workloadIdentityPools/school-github/providers/github-main
+          service_account: school-hosting-deploy@the-one-school-system-zafarwal.iam.gserviceaccount.com
+          token_format: access_token
+      - name: Restore and verify exact pre-design Hosting release
+        env:
+          HOSTING_TOKEN: ${{ steps.auth.outputs.access_token }}
+        run: python3 tools/restore-original-design.py
