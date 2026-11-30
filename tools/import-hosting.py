@@ -6,6 +6,7 @@ import json
 import os
 from pathlib import Path
 import tempfile
+import zlib
 from urllib.error import HTTPError
 from urllib.parse import quote, urlencode
 from urllib.request import Request, urlopen
@@ -28,11 +29,16 @@ def current():
 
 
 def verify(content, expected):
-    for level in (9, 6, 1):
-        encoded = gzip.compress(content, compresslevel=level, mtime=0)
-        for platform in (3, 0, 255, 7, 19):
-            if hashlib.sha256(encoded[:9] + bytes([platform]) + encoded[10:]).hexdigest() == expected:
-                return True
+    # Different Firebase CLI / zlib versions can produce different gzip bytes
+    # for identical source bytes. Accept only exact SHA-256 matches, including
+    # standard compression levels and memory settings.
+    for level in (9, 6, 1, 0, 2, 3, 4, 5, 7, 8):
+        for memory in (8, 9, 7, 6, 5, 4, 3, 2, 1):
+            compressor = zlib.compressobj(level, zlib.DEFLATED, 31, memory)
+            encoded = compressor.compress(content) + compressor.flush()
+            for platform in (3, 0, 255, 7, 19):
+                if hashlib.sha256(encoded[:9] + bytes([platform]) + encoded[10:]).hexdigest() == expected:
+                    return True
     return False
 
 
@@ -149,7 +155,17 @@ def main():
     with tempfile.TemporaryDirectory(dir=".") as temp:
         root = Path(temp)
         with concurrent.futures.ThreadPoolExecutor(max_workers=8) as pool:
-            list(pool.map(lambda entry: restore(root, entry), recoverable))
+            tasks = {pool.submit(restore, root, entry): entry["path"] for entry in recoverable}
+            failures = []
+            for task in concurrent.futures.as_completed(tasks):
+                try:
+                    task.result()
+                except Exception as error:
+                    failures.append(str(error))
+            if failures:
+                for failure in failures:
+                    print(failure, flush=True)
+                raise ValueError(f"{len(failures)} of {len(recoverable)} application files could not be verified; live site unchanged.")
         if current() != version:
             raise ValueError("Live release changed during import")
         import shutil
