@@ -1,0 +1,17 @@
+const R=window.__TOSS_VENDOR__?.React;
+if(!R) throw new Error('TOSS local React runtime is unavailable.');
+export default R;
+export const Component=R.Component;
+export const Fragment=R.Fragment;
+export const StrictMode=R.StrictMode;
+export const createElement=R.createElement;
+export const useEffect=R.useEffect;
+export const useMemo=R.useMemo;
+export const useRef=R.useRef;
+export const useState=R.useState;
+export const useCallback=R.useCallback;
+export const useContext=R.useContext;
+export const useLayoutEffect=R.useLayoutEffect;
+export const createContext=R.createContext;
+export const forwardRef=R.forwardRef;
+export const memo=R.memo;

@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Opening TOSS Login…</title><meta name="robots" content="noindex">
+<script>
+(function(){
+  var p=new URLSearchParams(location.search);
+  var role=p.get('role');
+  if(!['owner','admin','teacher','parent'].includes(role)) role='parent';
+  var next=String(p.get('next')||'');
+  var safeNext=next.startsWith('/portal/')?next:'';
+  location.replace('/auth/?role='+encodeURIComponent(role)+(safeNext?'&next='+encodeURIComponent(safeNext):''));
+})();
+</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head><body data-release="Anjum-6.13-LOGIN-REDIRECT">Opening secure login…</body></html>

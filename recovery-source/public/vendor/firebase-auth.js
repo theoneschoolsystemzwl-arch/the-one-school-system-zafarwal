@@ -1,0 +1,13 @@
+const F=window.__TOSS_VENDOR__?.Firebase?.auth;
+if(!F) throw new Error('TOSS local Firebase Auth runtime is unavailable.');
+export const getAuth=F.getAuth;
+export const setPersistence=F.setPersistence;
+export const browserLocalPersistence=F.browserLocalPersistence;
+export const onAuthStateChanged=F.onAuthStateChanged;
+export const signOut=F.signOut;
+export const createUserWithEmailAndPassword=F.createUserWithEmailAndPassword;
+export const deleteUser=F.deleteUser;
+export const sendPasswordResetEmail=F.sendPasswordResetEmail;
+export const signInWithEmailAndPassword=F.signInWithEmailAndPassword;
+export const EmailAuthProvider=F.EmailAuthProvider;
+export const reauthenticateWithCredential=F.reauthenticateWithCredential;

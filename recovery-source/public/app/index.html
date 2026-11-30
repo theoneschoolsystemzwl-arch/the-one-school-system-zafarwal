@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#071018" />
+  <meta name="color-scheme" content="dark light" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <link rel="manifest" href="/manifest.webmanifest" />
+  <meta name="description" content="TOSS secure school management application." />
+  <title>TOSS Anjum-6.13 · Deep Master Audit</title>
+  <link rel="icon" type="image/png" href="/assets/toss-mark.png" />
+  <link rel="stylesheet" href="/styles.css" />
+  <!-- TOSS local runtime MUST load before the ESM vendor bridge modules. -->
+  <script src="/vendor/toss-vendor-runtime.js?v=V63.1-RUNTIME-20260823"></script>
+    <script type="importmap">{"imports":{"react":"/vendor/react.js","react/jsx-runtime":"/vendor/react-jsx-runtime.js","react-dom":"/vendor/react-dom.js","react-dom/client":"/vendor/react-dom-client.js","react-router-dom":"/vendor/react-router-dom.js","lucide-react":"/vendor/lucide-react.js","firebase/app":"/vendor/firebase-app.js","firebase/auth":"/vendor/firebase-auth.js","firebase/firestore":"/vendor/firebase-firestore.js","firebase/storage":"/vendor/firebase-storage.js"}}</script>
+  <style>
+    html,body,#root{margin:0;min-height:100%;width:100%}html,body{background:#071018}#root{display:block;min-height:100vh;background:#071018}#app-fallback{position:fixed;inset:0;z-index:99999;background:#071018;color:#fff;display:grid;place-items:center;padding:24px;font-family:Arial,sans-serif}#app-fallback[hidden]{display:none}#app-fallback .box{width:min(680px,100%);padding:28px;border:1px solid #ffffff26;border-radius:18px;background:#0c2119}#app-error-detail{display:block;margin:12px 0;color:#ffcf8a;overflow-wrap:anywhere}#clean-reload{padding:12px 18px;border:0;border-radius:10px;background:#f6c53a;font-weight:800}
+  </style>
+
+
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body data-release="V34-20260905-ACTUAL-SYNTAX-REPAIR">
+  <div id="app-fallback" hidden><div class="box"><h2 id="app-status">Dashboard startup recovery</h2><span id="app-error-detail"></span><button id="clean-reload" type="button">Reload Dashboard</button></div></div>
+  <div id="root"></div>
+  <noscript>Please enable JavaScript to use the school system.</noscript>
+  <script>
+    // TOSS V33 DEEP STARTUP RECOVERY
+    // 1) Repair only malformed Firebase Auth/persistence JSON entries.
+    // 2) Remove the old TOSS service worker before the app module boots.
+    // 3) Load the real module only after the cleanup gate finishes.
+    (function(){
+      const BUILD='V34-20260905-actual-syntax-repair';
+      window.__tossAppReady=false;
+      window.__tossStartupError='';
+      window.__tossStartupBuild=BUILD;
+
+      function showError(value){
+        const error=value instanceof Error?value:new Error(String(value&&value.message||value||'Dashboard could not start.'));
+        const message=String(error.message||error||'Dashboard could not start.');
+        window.__tossStartupError=message;
+        const fallback=document.getElementById('app-fallback');
+        const detail=document.getElementById('app-error-detail');
+        if(fallback) fallback.hidden=false;
+        if(detail){
+          const source=error.stack?`\\n\\n${error.stack}`:'';
+          detail.textContent=message+source;
+        }
+        console.error('TOSS startup error:',error);
+      }
+      window.__tossShowStartupError=showError;
+
+      function repairJsonKey(key){
+        try{
+          const raw=localStorage.getItem(key);
+          if(raw==null) return false;
+          JSON.parse(raw);
+          return false;
+        }catch(error){
+          try{localStorage.removeItem(key);return true}catch(_){return false}
+        }
+      }
+
+      function repairKnownStorage(){
+        try{
+          const repaired=[];
+          for(let i=0;i<localStorage.length;i++){
+            const key=localStorage.key(i);
+            if(!key) continue;
+            // Firebase Auth uses JSON-only values for these persistence namespaces.
+            const firebaseJsonKey=
+              key.startsWith('firebase:authUser:') ||
+              key.startsWith('firebase:persistence:') ||
+              key.startsWith('firebase:redirectUser:') ||
+              key.startsWith('firebase:pendingRedirect:');
+            if(firebaseJsonKey && repairJsonKey(key)) repaired.push(key);
+
+            // Keep the existing TOSS repair, but only for JSON-looking values so
+            // normal string preferences are not touched.
+            if(key.startsWith('toss:')){
+              const raw=localStorage.getItem(key);
+              if(raw==null) continue;
+              const t=String(raw).trim();
+              const looksJson=t.startsWith('{')||t.startsWith('[')||t.startsWith('"')||t==='null'||t==='true'||t==='false'||/^[-+]?\\d/.test(t);
+              if(looksJson && repairJsonKey(key)) repaired.push(key);
+            }
+          }
+          if(repaired.length) window.__tossRecoveredStorageKeys=repaired;
+        }catch(_){ }
+      }
+
+      async function removeOldServiceWorkersAndCaches(){
+        try{
+          if(!('serviceWorker' in navigator)) return;
+          const regs=await navigator.serviceWorker.getRegistrations();
+          await Promise.all(regs.filter(r=>String(r.scope||'').startsWith(location.origin+'/')).map(r=>r.unregister().catch(()=>false)));
+        }catch(_){ }
+        try{
+          if(window.caches){
+            const keys=await caches.keys();
+            await Promise.all(keys.filter(k=>String(k).startsWith('toss-')).map(k=>caches.delete(k).catch(()=>false)));
+          }
+        }catch(_){ }
+      }
+
+      async function boot(){
+        repairKnownStorage();
+
+        // If this tab is still controlled by the pre-V33 worker, unregistering it
+        // does not immediately detach the current page. Reload exactly once.
+        const resetKey='toss:v33-sw-reset-complete';
+        let alreadyReset=false;
+        try{alreadyReset=sessionStorage.getItem(resetKey)==='1'}catch(_){ }
+        await removeOldServiceWorkersAndCaches();
+        try{
+          if(navigator.serviceWorker?.controller && !alreadyReset){
+            sessionStorage.setItem(resetKey,'1');
+            location.reload();
+            return;
+          }
+          sessionStorage.removeItem(resetKey);
+        }catch(_){ }
+
+        try{
+          await import('/modules/main.js?v='+BUILD);
+        }catch(error){
+          showError(error);
+        }
+      }
+
+      window.addEventListener('error',function(event){
+        if(!window.__tossAppReady) showError(event.error||event.message||'Dashboard module failed to load.');
+      });
+      window.addEventListener('unhandledrejection',function(event){
+        if(!window.__tossAppReady) showError(event.reason||'Dashboard startup request failed.');
+      });
+      const reloadButton=document.getElementById('clean-reload');
+      if(reloadButton) reloadButton.onclick=function(){location.reload()};
+      setTimeout(function(){
+        if(!window.__tossAppReady && !window.__tossStartupError) showError('Dashboard is taking too long to start. Check the internet connection and reload.');
+      },15000);
+      void boot();
+    })();
+  </script>
+  <script>
+    // TOSS LIVE DEPLOY UPDATE: every hosting release publishes a new release.json version.
+    // Open mobile/desktop app windows detect the new build and reload when idle.
+    (function(){
+      const key='toss:last-live-release';
+      let checking=false;
+      async function checkRelease(){
+        if(checking) return;
+        checking=true;
+        try{
+          const response=await fetch('/release.json?live='+Date.now(),{cache:'no-store',headers:{'Cache-Control':'no-cache'}});
+          if(!response.ok) return;
+          const data=await response.json();
+          const next=String(data.version||data.updatedAt||data.builtAt||'').trim();
+          if(!next) return;
+          let previous='';
+          try{previous=localStorage.getItem(key)||'';}catch(_){}
+          if(previous && previous!==next){
+            const hasFocusedForm=document.activeElement&&/^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement.tagName);
+            if(!hasFocusedForm){
+              try{localStorage.setItem(key,next);}catch(_){}
+              if('serviceWorker' in navigator){try{const r=await navigator.serviceWorker.getRegistration();if(r)await r.update();}catch(_){}}
+              setTimeout(()=>location.reload(),250);
+              return;
+            }
+          }
+          try{localStorage.setItem(key,next);}catch(_){}
+        }catch(_){}
+        finally{checking=false;}
+      }
+      checkRelease();
+      setInterval(checkRelease,10000);
+      document.addEventListener('visibilitychange',()=>{if(!document.hidden)checkRelease();});
+    })();
+  </script>
+
+</body>
+</html>

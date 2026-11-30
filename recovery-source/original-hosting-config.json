@@ -1,0 +1,195 @@
+{
+  "hosting": {
+    "site": "the-one-school-system-zafarwal",
+    "public": "public",
+    "ignore": [],
+    "headers": [
+      {
+        "headers": [
+          {
+            "key": "Cache-Control",
+            "value": "no-cache, no-store, must-revalidate"
+          }
+        ],
+        "source": "/**/*.html"
+      },
+      {
+        "headers": [
+          {
+            "key": "Cache-Control",
+            "value": "no-cache, no-store, must-revalidate"
+          }
+        ],
+        "source": "/"
+      },
+      {
+        "headers": [
+          {
+            "key": "Cache-Control",
+            "value": "no-cache, no-store, must-revalidate"
+          }
+        ],
+        "source": "/release.json"
+      },
+      {
+        "headers": [
+          {
+            "key": "Cache-Control",
+            "value": "no-cache, no-store, must-revalidate"
+          },
+          {
+            "key": "Service-Worker-Allowed",
+            "value": "/"
+          }
+        ],
+        "source": "/sw.js"
+      },
+      {
+        "headers": [
+          {
+            "key": "Cache-Control",
+            "value": "no-cache, no-store, must-revalidate"
+          }
+        ],
+        "source": "/modules/**"
+      },
+      {
+        "headers": [
+          {
+            "key": "Cache-Control",
+            "value": "no-cache, no-store, must-revalidate"
+          }
+        ],
+        "source": "/app/modules/**"
+      },
+      {
+        "headers": [
+          {
+            "key": "Cache-Control",
+            "value": "no-cache, no-store, must-revalidate"
+          }
+        ],
+        "source": "/styles.css"
+      },
+      {
+        "headers": [
+          {
+            "key": "Cache-Control",
+            "value": "public, max-age=31536000, immutable"
+          }
+        ],
+        "source": "/assets/**"
+      },
+      {
+        "headers": [
+          {
+            "key": "Cache-Control",
+            "value": "no-cache, no-store, must-revalidate"
+          }
+        ],
+        "source": "/manifest.webmanifest"
+      },
+      {
+        "headers": [
+          {
+            "key": "Cache-Control",
+            "value": "no-cache, no-store, must-revalidate"
+          }
+        ],
+        "source": "/app/index.html"
+      },
+      {
+        "headers": [
+          {
+            "key": "Cache-Control",
+            "value": "no-cache, no-store, must-revalidate"
+          }
+        ],
+        "source": "/**/*.js"
+      },
+      {
+        "headers": [
+          {
+            "key": "Cache-Control",
+            "value": "no-cache, no-store, must-revalidate"
+          }
+        ],
+        "source": "/vendor/**"
+      }
+    ],
+    "redirects": [
+      {
+        "source": "/parent-login",
+        "destination": "/auth/?role=parent",
+        "type": 302
+      },
+      {
+        "source": "/parent-login/**",
+        "destination": "/auth/?role=parent",
+        "type": 302
+      }
+    ],
+    "rewrites": [
+      {
+        "source": "/visitor",
+        "destination": "/visitor/index.html"
+      },
+      {
+        "source": "/visitor/**",
+        "destination": "/visitor/index.html"
+      },
+      {
+        "source": "/owner-visitors",
+        "destination": "/owner-visitors/index.html"
+      },
+      {
+        "source": "/owner-visitors/**",
+        "destination": "/owner-visitors/index.html"
+      },
+      {
+        "source": "/auth",
+        "destination": "/auth/index.html"
+      },
+      {
+        "source": "/auth/**",
+        "destination": "/auth/index.html"
+      },
+      {
+        "source": "/login",
+        "destination": "/login/index.html"
+      },
+      {
+        "source": "/login/**",
+        "destination": "/login/index.html"
+      },
+      {
+        "source": "/owner",
+        "destination": "/app/index.html"
+      },
+      {
+        "source": "/owner/**",
+        "destination": "/app/index.html"
+      },
+      {
+        "source": "/portal",
+        "destination": "/app/index.html"
+      },
+      {
+        "source": "/portal/**",
+        "destination": "/app/index.html"
+      },
+      {
+        "source": "/shop",
+        "destination": "/app/index.html"
+      },
+      {
+        "source": "/shop/**",
+        "destination": "/app/index.html"
+      },
+      {
+        "source": "**",
+        "destination": "/index.html"
+      }
+    ]
+  }
+}

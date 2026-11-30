@@ -1,0 +1,10 @@
+const R=window.__TOSS_VENDOR__?.Router;
+if(!R) throw new Error('TOSS local React Router runtime is unavailable.');
+export const BrowserRouter=R.BrowserRouter;
+export const Link=R.Link;
+export const Navigate=R.Navigate;
+export const Route=R.Route;
+export const Routes=R.Routes;
+export const useLocation=R.useLocation;
+export const useNavigate=R.useNavigate;
+export default R;
