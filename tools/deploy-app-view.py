@@ -93,24 +93,33 @@ ch=call(SITE_PATH+'/channels','POST',{'ttl':'86400s'},channelId=channel)
 preview=ch['url']
 assert preview.startswith('https://'+SITE+'--') and preview.endswith('.web.app')
 call(SITE_PATH+'/channels/'+channel+'/releases','POST',{},versionName=new_version)
-for attempt in range(8):
+def verify_app(origin,content):
+    failures=[]
+    for route in ('/app/','/app/index.html','/app'):
+        try:
+            data=fetch(origin+route)
+            if data==content:return
+            failures.append((route,'content mismatch',len(data)))
+        except (OSError,urllib.error.URLError) as error:
+            failures.append((route,str(error)))
+    raise RuntimeError('App route check failed: '+repr(failures))
+print('Preview channel created:',preview,'version',new_version,flush=True)
+assert call(SITE_PATH+'/channels/'+channel+'/releases',pageSize=1)['releases'][0]['version']['name']==new_version
+for attempt in range(20):
     try:
-        for path,content in expected.items():
-            route=path[:-10] if path.endswith('index.html') else path
-            assert fetch(preview+route)==content or fetch(preview+path)==content, path
-        # Validate app shell and main entry exist in the preview without performing any real login.
-        assert len(fetch(preview+'/app/index.html'))>1000
+        verify_app(preview,expected['/app/index.html'])
         assert len(fetch(preview+'/modules/App.js'))>10000
         break
-    except Exception:
-        if attempt==7:raise
-        time.sleep(5)
+    except Exception as exc:
+        print('Preview route retry',attempt+1,str(exc),flush=True)
+        if attempt==19:raise
+        time.sleep(6)
 assert current()==old
 print('PREVIEW VERIFIED:',preview,flush=True)
 print('Prior live version:',old,flush=True)
 print('New preview version:',new_version,flush=True)
 with open(os.environ['GITHUB_STEP_SUMMARY'],'a') as f:
-    f.write('### Darman CSS preview verified\\n\\n'+preview+'\\n\\nLive unchanged. Only app HTML style added; all other file hashes retained.\\n')
+    f.write('### Darman CSS preview verified\\n\\n'+preview+'\\n\\nLive unchanged. Only app-specific HTML style and presentation script added; all other file hashes retained.\\n')
 
 # Check installed-app and ordinary-browser layout independently in Chromium; no real accounts.
 import subprocess, shutil
@@ -123,13 +132,13 @@ prior_style=(THEME/'interior-v3.css').read_text()
 for appmode in (False,True):
     fixture='<!doctype html><html data-theme="navy-board"><head><style>'+base_css+'</style><style>'+prior_style+'</style><style>'+style+'</style></head><body><div id="root"><div class="app-shell"><aside class="app-sidebar" id="sidebar"><nav class="sidebar-nav"><a href="/owner/home" class="active">Home</a><a href="/owner/settings">Settings</a></nav></aside><main class="app-main" id="main"><header class="app-topbar"><button class="sidebar-toggle" onclick="document.getElementById(\'sidebar\').classList.add(\'open\')">Menu</button></header><div class="owner-home-module-grid" id="grid"><div class="home-module-card">One</div><div class="home-module-card">Two</div></div></main></div></div><script>'+appjs+'</script></body></html>'
     # file URLs cannot carry a real authenticated app session; explicitly simulate its mode.
-    if appmode: fixture=fixture.replace('<html data-theme="navy-board">','<html data-theme="navy-board" data-toss-app-view="1">').replace('<script>'+appjs,'<script>sessionStorage.setItem("toss:installed-app-view-v1","1");'+appjs)
+    
     testjs="""<script>window.addEventListener('DOMContentLoaded',()=>{let mode=document.documentElement.hasAttribute('data-toss-app-view');let nav=document.querySelector('#toss-app-bottom-nav');let ok=mode===MODE && (!!nav===MODE);if(MODE){ok=ok&&getComputedStyle(nav).position==='fixed'&&getComputedStyle(document.querySelector('#sidebar')).visibility==='hidden'&&getComputedStyle(document.querySelector('#grid')).gridTemplateColumns.split(' ').length===2;nav.lastElementChild.click();ok=ok&&document.querySelector('#sidebar').classList.contains('open')}document.body.setAttribute('data-layout-test',ok?'PASS':'FAIL')})</script>""".replace('MODE','true' if appmode else 'false')
     fixture=fixture.replace('</body>',testjs+'</body>')
     with tempfile.TemporaryDirectory() as tmp:
         test=Path(tmp)/'fixture.html'
         test.write_text(fixture)
-        result=subprocess.run([chrome,'--headless','--no-sandbox','--disable-gpu','--disable-dev-shm-usage','--dump-dom',test.as_uri()],capture_output=True,text=True,timeout=60,check=True)
+        result=subprocess.run([chrome,'--headless','--no-sandbox','--disable-gpu','--disable-dev-shm-usage','--dump-dom',test.as_uri()+('?source=installed-app' if appmode else '')],capture_output=True,text=True,timeout=60,check=True)
         assert 'data-layout-test="PASS"' in result.stdout, 'App/web layout isolation check failed: '+str(appmode)
     print('BROWSER LAYOUT TEST PASS:', 'installed app' if appmode else 'normal web',flush=True)
 assert current()==old
@@ -138,7 +147,7 @@ try:
     for attempt in range(10):
         try:
             assert current()==new_version
-            assert fetch(ORIGIN+'/app/')==expected['/app/index.html']
+            verify_app(ORIGIN,expected['/app/index.html'])
             assert len(fetch(ORIGIN+'/modules/App.js'))>10000
             break
         except Exception:

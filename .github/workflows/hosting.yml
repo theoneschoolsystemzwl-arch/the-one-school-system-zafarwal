@@ -9,7 +9,7 @@ on:
         options: [import, preview]
   push:
     branches: [main]
-    paths: ['public/**', 'firebase.json', '.github/workflows/hosting.yml', 'tools/import-hosting.py', 'tools/preview-darman-theme.py', 'tools/darman-theme/**', 'tools/promote-darman-full.py', 'tools/preview-darman-full.py', 'tools/darman_full_palette.py']
+    paths: ['public/**', 'firebase.json', '.github/workflows/hosting.yml', 'tools/import-hosting.py', 'tools/preview-darman-theme.py', 'tools/darman-theme/**', 'tools/promote-darman-full.py', 'tools/preview-darman-full.py', 'tools/darman_full_palette.py', 'tools/deploy-app-view.py']
 permissions:
   contents: read
 concurrency:
