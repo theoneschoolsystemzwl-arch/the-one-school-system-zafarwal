@@ -6,6 +6,8 @@ import json
 import os
 from pathlib import Path
 import tempfile
+import subprocess
+import shutil
 import zlib
 from urllib.error import HTTPError
 from urllib.parse import quote, urlencode
@@ -39,6 +41,27 @@ def verify(content, expected):
             for platform in (3, 0, 255, 7, 19):
                 if hashlib.sha256(encoded[:9] + bytes([platform]) + encoded[10:]).hexdigest() == expected:
                     return True
+    # The Firebase CLI uses Node's zlib, which can differ from Python's
+    # linked zlib implementation. Try the CLI-compatible gzip encoder.
+    if shutil.which("node"):
+        try:
+            result = subprocess.run(
+                ["node", "-e", "const z=require('node:zlib'),fs=require('node:fs');process.stdout.write(z.gzipSync(fs.readFileSync(0),{level:9}));"],
+                input=content, stdout=subprocess.PIPE, stderr=subprocess.PIPE, check=True, timeout=20)
+            if hashlib.sha256(result.stdout).hexdigest() == expected:
+                return True
+        except (OSError, subprocess.SubprocessError):
+            pass
+    # Older upload tooling may use GNU gzip rather than Node.
+    if shutil.which("gzip"):
+        for level in (9, 6, 1):
+            try:
+                result = subprocess.run(["gzip", "-n", f"-{level}", "-c"], input=content,
+                    stdout=subprocess.PIPE, stderr=subprocess.PIPE, check=True, timeout=20)
+                if hashlib.sha256(result.stdout).hexdigest() == expected:
+                    return True
+            except (OSError, subprocess.SubprocessError):
+                pass
     return False
 
 
@@ -94,8 +117,8 @@ def restore(root, entry):
                     dest.parent.mkdir(parents=True, exist_ok=True)
                     dest.write_bytes(content)
                     return
-                attempts.append((target, status, final_url, content_encoding, len(content)))
-    raise ValueError("Cannot verify hosted file: " + path + "; attempts: " + repr(attempts))
+                attempts.append((target, status, final_url, content_encoding, len(content), hashlib.sha256(content).hexdigest()))
+    raise ValueError("Cannot verify hosted file: " + path + "; expected compressed hash: " + entry["hash"] + "; attempts: " + repr(attempts))
 
 
 def convert(config):
