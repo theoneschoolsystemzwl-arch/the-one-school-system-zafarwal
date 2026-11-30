@@ -113,19 +113,30 @@ def main():
     if not files or int(details["fileCount"]) != len(files):
         raise ValueError("Incomplete Hosting manifest")
     config = convert(details.get("config", {}))
+    # Hosting serves this reserved initialization URL dynamically, ahead of
+    # uploaded files. Verify the active site's generated config independently.
+    generated = [f for f in files if f["path"].lstrip("/") == "__/firebase/init.js"]
+    if generated:
+        with urlopen(ORIGIN + "/__/firebase/init.json", timeout=40) as response:
+            init = json.load(response)
+        if init.get("projectId") != SITE:
+            raise ValueError("Generated Firebase configuration points to the wrong project")
+    recoverable = [f for f in files if f["path"].lstrip("/") != "__/firebase/init.js"]
+    if not recoverable:
+        raise ValueError("No application files in Hosting manifest")
     with tempfile.TemporaryDirectory(dir=".") as temp:
         root = Path(temp)
         with concurrent.futures.ThreadPoolExecutor(max_workers=8) as pool:
-            list(pool.map(lambda entry: restore(root, entry), files))
+            list(pool.map(lambda entry: restore(root, entry), recoverable))
         if current() != version:
             raise ValueError("Live release changed during import")
         import shutil
         shutil.rmtree("public", ignore_errors=True)
         root.rename("public")
     Path("firebase.json").write_text(json.dumps(config, indent=2) + "\n")
-    paths = sorted(f["path"].lstrip("/") for f in files)
-    Path("hosting-baseline.json").write_text(json.dumps({"version":version,"files":paths}, indent=2) + "\n")
-    print(f"Verified {len(files)} files from {version}")
+    paths = sorted(f["path"].lstrip("/") for f in recoverable)
+    Path("hosting-baseline.json").write_text(json.dumps({"version":version,"files":paths,"generated_reserved_urls":[{"path":f["path"],"original_hash":f["hash"]} for f in generated]}, indent=2) + "\n")
+    print(f"Verified {len(recoverable)} application files from {version}; {len(generated)} generated reserved URL(s) recorded separately")
 
 
 if __name__ == "__main__":
