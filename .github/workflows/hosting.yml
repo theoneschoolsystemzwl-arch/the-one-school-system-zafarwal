@@ -9,7 +9,7 @@ on:
         options: [import, preview]
   push:
     branches: [main]
-    paths: ['public/**', 'firebase.json', '.github/workflows/hosting.yml']
+    paths: ['public/**', 'firebase.json', '.github/workflows/hosting.yml', 'tools/import-hosting.py']
 permissions:
   contents: read
 concurrency:
