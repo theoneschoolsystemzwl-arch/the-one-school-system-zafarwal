@@ -1,0 +1,5 @@
+/* Darman application shell */
+html,body,#root{background:#073c31!important}
+#app-fallback{background:#073c31!important;color:#fff!important}
+#app-fallback .box{background:#103c32!important;border-color:#dfb84e!important}
+#clean-reload{background:#dfb84e!important;color:#18322e!important}

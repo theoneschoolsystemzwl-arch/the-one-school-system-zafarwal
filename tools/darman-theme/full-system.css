@@ -1,0 +1,21 @@
+/* Darman full-system design: screen-only, no geometry or behavior changes */
+:root{--d-green:#0b624b;--d-deep:#073c31;--d-gold:#dfb84e;--d-gold2:#f5df9f;--d-paper:#f6f9f5;--d-ink:#18322e;--d-line:#e3eae2;--d-mint:#e7f5ee;--d-shadow:0 12px 35px rgba(10,70,52,.08)}
+html[data-theme] .app-shell{
+ --theme-bg:#073c31;--theme-bg-2:#102f2d;--theme-surface:#103c32;--theme-surface-2:#16483d;--theme-sidebar:#073c31;--theme-sidebar-2:#0b624b;--theme-accent:#0b624b;--theme-accent-2:#dfb84e;--theme-border:#597b68;--theme-input:#0b332a;--theme-soft:#174c3c;--theme-on-accent:#fff;
+ --toss-led-bg:#082b25;--toss-led-bg-2:#102f2d;--toss-led-panel:#103c32;--toss-led-panel-2:#16483d;--toss-led-panel-3:#1c5042;--toss-led-input:#0b332a;--toss-led-gold:#dfb84e;--toss-led-gold-soft:#f5df9f;--toss-led-gold-line:#dfb84e66;--toss-led-line:#7d9b8860;--toss-led-text:#f3f9f5;--toss-led-muted:#c0d5c8;
+ --toss-unified-bg:#082b25;--toss-unified-surface:#103c32;--toss-unified-surface-2:#16483d;--toss-unified-border:#a38a48;--toss-unified-gold:#dfb84e;--toss-unified-gold-soft:#f5df9f;--toss-unified-text:#f3f9f5;--toss-unified-muted:#c0d5c8;
+ --toss-page-bg:#082b25;--toss-card-bg:#103c32;--toss-input-bg:#0b332a;--toss-button-bg:#dfb84e;--toss-accent:#20c77a;--toss-card-radius:17px;
+ background:linear-gradient(145deg,#073c31,#102f2d)!important;color:#f3f9f5;
+}
+html[data-theme] .app-shell :is(.app-sidebar,.app-topbar,.sidebar-brand,.sidebar-footer){background:linear-gradient(145deg,#073c31,#102f2d)!important;color:#f5df9f;border-color:#dfb84e66!important}
+html[data-theme] .app-shell .sidebar-nav a.active{background:#0b624b!important;color:#fff!important;border-color:#dfb84e!important;border-radius:11px!important}
+html[data-theme] .app-shell .sidebar-nav a:hover{background:#155943!important}
+html[data-theme] .app-shell :is(.app-main,.dashboard-content){background:transparent!important}
+html[data-theme] .app-shell :is(.dashboard-panels .panel,.module-card:not(.featured),.form-panel,.table-panel,.modal-card,.modal-content,.sidebar-order-manager,.module-toolbar){border-radius:17px!important;border-color:#dfb84e66!important;box-shadow:0 12px 35px #082b2526}
+html[data-theme] .app-shell :is(.primary-button,.dashboard-period-tabs button.active,.dash-tab.active){background:#0b624b!important;color:#fff!important;border-color:#dfb84e!important;border-radius:11px!important}
+html[data-theme] .app-shell :is(.secondary-button,.table-button){border-radius:11px!important;border-color:#dfb84e88!important}
+html[data-theme] .app-shell :is(input:not([type=checkbox]):not([type=radio]):not([type=color]):not([type=range]),select,textarea){border-radius:11px!important}
+html[data-theme] .app-shell :is(input,select,textarea,button,a):focus-visible{outline:2px solid #dfb84e;outline-offset:2px}
+html[data-theme] .app-shell :is(.page-header,.dashboard-command-bar,.panel-heading,.modal-header){border-color:#dfb84e55!important}
+html[data-theme] .app-shell :is(.dashboard-panels .panel,.module-card:not(.featured),.form-panel,.table-panel,.modal-card,.modal-content) :is(h2,h3){letter-spacing:-.15px}
+html[data-theme] .app-shell :is(.dashboard-period-tabs button,.sidebar-nav a){border-radius:11px}

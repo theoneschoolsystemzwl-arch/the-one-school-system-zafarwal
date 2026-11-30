@@ -1,0 +1,13 @@
+:root{color-scheme:light;background:#f6f9f5;color:#18322e;font-family:"Segoe UI",Roboto,Arial,sans-serif}body{background:linear-gradient(160deg,#f3f8f4,#fff 580px)}
+.head{background:linear-gradient(130deg,#0b624b,#073c31);color:#fff;padding:16px;border:1px solid #dfb84e;border-radius:17px}
+.tabs button,.actions button,.close-btn{background:white;color:#073c31;border-color:#d6e5d9;border-radius:11px}
+.tabs button.active,.actions .primary{background:#0b624b;color:#fff;border-color:#dfb84e}
+.card,.modalbox,.modal-head,.review-footer{background:white;color:#18322e;border-color:#e3eae2;border-radius:17px;box-shadow:0 12px 35px #0b624b14}
+.review-section,.field,.child-card,.reply-box{background:#f6f9f5;color:#18322e;border-color:#d9e5da}
+.review-section h3,.field-value,.child-card strong{color:#073c31}
+.muted,.field-label,.empty,.status-note{color:#536e63}
+.modalbox textarea{background:white;color:#18322e;border-color:#d9e5da}
+.message-recipient{background:#e7f5ee;color:#073c31}
+.badge,.status{background:#e7f5ee;color:#0b624b}
+.error{background:#fff0ee;color:#a02531;border-color:#e6a5a5}
+.unread-card{border-color:#dfb84e}
