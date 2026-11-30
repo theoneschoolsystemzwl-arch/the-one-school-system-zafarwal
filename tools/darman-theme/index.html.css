@@ -1,0 +1,25 @@
+:root{--d-green:#0b624b;--d-deep:#073c31;--d-gold:#dfb84e;--d-gold2:#f5df9f;--d-mint:#e7f5ee;--d-paper:#f6f9f5;--d-ink:#18322e;--d-muted:#73847c;--d-line:#e3eae2;--d-shadow:0 12px 35px rgba(10,70,52,.08);}
+body:has(.public-static){background:linear-gradient(160deg,#f3f8f4,#fff 580px)!important;color:var(--d-ink)!important;color-scheme:light}
+.public-static{--bg:var(--d-paper);--surface:white;--surface2:var(--d-mint);--gold:var(--d-gold);--text:var(--d-ink);--muted:var(--d-muted);--line:var(--d-line);--green:var(--d-green);background:linear-gradient(160deg,#f3f8f4,#fff 580px)!important;color:var(--d-ink)!important}
+.public-static .announcement{background:var(--d-deep)!important;color:#e3eee5!important;border-color:#d6b45e55!important}
+.public-static .announcement strong{color:var(--d-gold2)!important}
+.public-static .site-nav{background:#ffffffee!important;border-color:#d9e7db!important}
+.public-static .brand-copy strong{color:var(--d-deep)!important}.public-static .brand-copy small{color:#946e27!important}
+.public-static .nav-links>a:not(.visitor):not(.app-link),.public-static .public-campus-menu-v55>summary{background:white!important;color:var(--d-deep)!important;border-color:var(--d-line)!important}
+.public-static .portal-group>a{background:var(--d-mint)!important;color:var(--d-deep)!important;border:1px solid #d9e7db!important}
+.public-static .portal-group>a.owner,.public-static .nav-links .visitor{background:var(--d-gold)!important;color:#142a25!important}
+.public-static .nav-links .app-link{background:var(--d-green)!important;color:white!important;border-color:var(--d-green)!important}
+.public-static #public-hero{background:radial-gradient(circle at 84% 18%,#37936a55,transparent 32%),linear-gradient(130deg,#0d7056,#064736 62%,#06392f)!important;border:1px solid #d1b365;border-radius:25px;box-shadow:0 20px 45px #0a5d4626;margin:clamp(10px,3vw,30px) 5vw; color:#fff!important}
+.public-static #public-hero:after,.public-static #public-hero .hero-glow{background:#dfb84e!important;opacity:.14!important}
+.public-static #public-hero h1,.public-static #public-hero .hero-copy{color:white!important}
+.public-static #public-hero .hero-copy p,.public-static #public-hero .urdu-detail{color:#d5eee2!important}
+.public-static #public-hero .eyebrow{color:var(--d-gold2)!important;background:#ffffff13!important;border-color:#ffffff32!important}
+.public-static .logo-stage{background:radial-gradient(circle at 35% 25%,#257f60,#073b2f)!important;border-color:var(--d-gold)!important}
+.public-static .apply-button{background:var(--d-gold)!important;color:#142a25!important}.public-static .download-button{background:white!important;color:var(--d-deep)!important}
+.public-static :is(.cta-card,.public-function-card,.public-person-card,.campus-why-card-v56,.content-section .card,.app-card,.custom-public-panel-inner){background:#fff!important;color:var(--d-ink)!important;border:1px solid var(--d-line)!important;border-radius:20px!important;box-shadow:var(--d-shadow)!important}
+.public-static :is(.public-section-head,.section-heading,.content-section,.cta-strip,.public-function-section,.public-slider-section,.campus-profile-shell-v56){color:var(--d-ink)!important;background:transparent!important}
+.public-static :is(.cta-card,.public-function-card,.public-person-card,.campus-why-card-v56,.content-section .card,.app-card) :is(h2,h3,h4,strong,b){color:var(--d-deep)!important}
+.public-static :is(.cta-card,.public-function-card,.public-person-card,.campus-why-card-v56,.content-section .card,.app-card) :is(p,small){color:#536e63!important}
+.public-static .footer{background:var(--d-deep)!important;color:#e3eee5!important}
+@media(max-width:640px){.public-static #public-hero{margin:10px 3vw;border-radius:20px}.public-static .site-nav{padding-inline:3vw}}
+
