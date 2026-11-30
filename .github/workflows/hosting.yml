@@ -57,7 +57,7 @@ jobs:
             git push origin HEAD:main
           fi
   publish:
-    if: github.ref == 'refs/heads/main' && ((github.event_name == 'push' && !contains(github.event.head_commit.message, '[recover-hosting]') && !contains(github.event.head_commit.message, '[darman-preview]') && !contains(github.event.head_commit.message, '[darman-promote]') && !contains(github.event.head_commit.message, '[darman-full-preview]') && !contains(github.event.head_commit.message, '[darman-full-promote]') && !contains(github.event.head_commit.message, '[darman-interior]')) || inputs.operation == 'preview')
+    if: github.ref == 'refs/heads/main' && ((github.event_name == 'push' && !contains(github.event.head_commit.message, '[recover-hosting]') && !contains(github.event.head_commit.message, '[darman-preview]') && !contains(github.event.head_commit.message, '[darman-promote]') && !contains(github.event.head_commit.message, '[darman-full-preview]') && !contains(github.event.head_commit.message, '[darman-full-promote]') && !contains(github.event.head_commit.message, '[darman-interior]') && !contains(github.event.head_commit.message, '[app-view]')) || inputs.operation == 'preview')
     runs-on: ubuntu-latest
     permissions:
       contents: read
@@ -205,3 +205,24 @@ jobs:
         env:
           HOSTING_TOKEN: ${{ steps.auth.outputs.access_token }}
         run: python3 tools/deploy-darman-interior.py
+
+  school-app-view:
+    if: github.ref == 'refs/heads/main' && github.event_name == 'push' && contains(github.event.head_commit.message, '[app-view]')
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@v4
+      - name: Authenticate existing school Hosting
+        id: auth
+        uses: google-github-actions/auth@v2
+        with:
+          workload_identity_provider: projects/593201780780/locations/global/workloadIdentityPools/school-github/providers/github-main
+          service_account: school-hosting-deploy@the-one-school-system-zafarwal.iam.gserviceaccount.com
+          token_format: access_token
+      - name: Test isolated installed app view and deploy
+        env:
+          HOSTING_TOKEN: ${{ steps.auth.outputs.access_token }}
+        run: python3 tools/deploy-app-view.py
