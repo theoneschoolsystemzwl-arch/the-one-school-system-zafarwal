@@ -2,7 +2,11 @@
 Reuses every unchanged hash from the current live manifest. No database access."""
 import gzip, hashlib, json, os, re, time, urllib.request, urllib.parse, urllib.error
 from pathlib import Path
-from import_hosting import verify
+import importlib.util
+_spec = importlib.util.spec_from_file_location('school_import_hosting', Path(__file__).with_name('import-hosting.py'))
+_module = importlib.util.module_from_spec(_spec)
+_spec.loader.exec_module(_module)
+verify = _module.verify
 SITE = 'the-one-school-system-zafarwal'
 SITE_PATH = 'sites/' + SITE
 BASE = 'https://firebasehosting.googleapis.com/v1beta1/'
