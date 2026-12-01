@@ -247,3 +247,5 @@ jobs:
         env:
           HOSTING_TOKEN: ${{ steps.auth.outputs.access_token }}
         run: python3 tools/restore-original-design.py
+
+# Exact-only rollback of accidental school 3D overlay.
