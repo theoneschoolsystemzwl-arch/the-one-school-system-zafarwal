@@ -1,0 +1,64 @@
+/* school-3d-glow-v1 — appearance only; no geometry, data or event changes. */
+@media screen {
+html body #root .app-shell :is(.app-main,.dashboard-content,.owner-home-launcher-page,.admin-home-launcher-page) {
+  background-image:radial-gradient(ellipse at 12% 5%,#b7eddd38,transparent 40%),radial-gradient(ellipse at 92% 45%,#a8d5ff26,transparent 45%)!important;
+}
+html body #root .app-shell :is(.home-module-card,.home-module-link,.admin-home-module-card,.admin-home-module-link,.admin-home-quick-card,.owner-home-favorite-chip,.dashboard-stat-card,.stat-card,.metric-card,.module-card,.quick-action-card),
+html body :is(.portal-card,.dashboard-card,.visitor-card,.feature-card) {
+  --school-face:#e0f7ec;--school-edge:#8bcbb4;--school-glow:#34b88c;
+  background-image:linear-gradient(145deg,#fff 0%,var(--school-face) 100%)!important;
+  background-color:var(--school-face)!important;color:#163a35!important;
+  border:1px solid var(--school-edge)!important;border-radius:15px!important;
+  box-shadow:inset 0 1px 0 #fff,0 3px 0 var(--school-edge),0 7px 16px #193f4529!important;
+  transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease!important;
+}
+html body #root .app-shell :is(.home-module-card,.home-module-link,.admin-home-module-card,.admin-home-module-link,.admin-home-quick-card,.dashboard-stat-card,.stat-card,.metric-card,.module-card,.quick-action-card):nth-child(6n+2),
+html body :is(.portal-card,.dashboard-card,.feature-card):nth-child(6n+2){--school-face:#e1edff;--school-edge:#a1bdf0;--school-glow:#568be7}
+html body #root .app-shell :is(.home-module-card,.home-module-link,.admin-home-module-card,.admin-home-module-link,.admin-home-quick-card,.dashboard-stat-card,.stat-card,.metric-card,.module-card,.quick-action-card):nth-child(6n+3),
+html body :is(.portal-card,.dashboard-card,.feature-card):nth-child(6n+3){--school-face:#fff0c9;--school-edge:#d9bf76;--school-glow:#e4b344}
+html body #root .app-shell :is(.home-module-card,.home-module-link,.admin-home-module-card,.admin-home-module-link,.admin-home-quick-card,.dashboard-stat-card,.stat-card,.metric-card,.module-card,.quick-action-card):nth-child(6n+4),
+html body :is(.portal-card,.dashboard-card,.feature-card):nth-child(6n+4){--school-face:#f2e7ff;--school-edge:#c8b0ed;--school-glow:#a984e1}
+html body #root .app-shell :is(.home-module-card,.home-module-link,.admin-home-module-card,.admin-home-module-link,.admin-home-quick-card,.dashboard-stat-card,.stat-card,.metric-card,.module-card,.quick-action-card):nth-child(6n+5),
+html body :is(.portal-card,.dashboard-card,.feature-card):nth-child(6n+5){--school-face:#ffe6ee;--school-edge:#e5a9c0;--school-glow:#e679a1}
+html body #root .app-shell :is(.home-module-card,.home-module-link,.admin-home-module-card,.admin-home-module-link,.admin-home-quick-card,.dashboard-stat-card,.stat-card,.metric-card,.module-card,.quick-action-card):nth-child(6n+6),
+html body :is(.portal-card,.dashboard-card,.feature-card):nth-child(6n+6){--school-face:#def5fb;--school-edge:#8acbdc;--school-glow:#46b4d1}
+html body #root .app-shell :is(.home-module-copy,.admin-home-module-copy,.home-module-copy-no-icon) :is(strong,small,span,h3,p){color:#163a35!important;text-shadow:none!important}
+html body #root .app-shell :is(.panel,.form-panel,.table-panel,.owner-home-group,.admin-home-group,.dashboard-command-bar,.owner-home-command,.admin-home-command,.owner-home-favorites,.admin-home-quick-access){
+  border-radius:15px!important;box-shadow:inset 0 1px 0 #ffffff52,0 3px 0 #8aa9b029,0 9px 22px #24495123!important;
+}
+html body #root .app-shell :is(.owner-home-hero,.admin-home-hero){
+  box-shadow:inset 0 1px 0 #ffffff65,0 4px 0 #0c534c,0 12px 26px #154c5140!important;
+}
+html body #root .app-shell :is(.sidebar-nav a,.owner-nav-item,.owner-home-sidebar-button,.admin-home-sidebar-button,[role=tab],.tab-button,.tab-btn,.subtab-button,.dashboard-period-tabs button,.settings-tabs button,.module-tabs button,.nav-tabs button,.tabs button,.subtabs button),
+html body :is([role=tab],.tab-button,.tab-btn,.nav-tabs button){
+  --school-glow:#58c8b0;
+  background-image:linear-gradient(150deg,#fff,#e3f3ef)!important;background-color:#e3f3ef!important;
+  color:#17413b!important;border:1px solid #a1c9c0!important;border-radius:10px!important;
+  box-shadow:inset 0 1px 0 #fff,0 3px 0 #8bbab0,0 5px 12px #234a4630!important;
+  transition:transform .18s ease,box-shadow .18s ease,border-color .18s ease!important;
+}
+html body #root .app-shell :is(.sidebar-nav a,.owner-nav-item,.owner-home-sidebar-button,.admin-home-sidebar-button,[role=tab],.tab-button,.tab-btn,.subtab-button,.dashboard-period-tabs button,.settings-tabs button,.module-tabs button,.nav-tabs button,.tabs button,.subtabs button):is(.active,.selected,[aria-selected=true],[aria-current=page]),
+html body :is([role=tab],.tab-button,.tab-btn,.nav-tabs button):is(.active,.selected,[aria-selected=true],[aria-current=page]){
+  background-image:linear-gradient(135deg,#168b77,#12554e)!important;background-color:#12554e!important;color:white!important;
+  border-color:#e5c46b!important;box-shadow:inset 0 1px 0 #ffffff80,0 3px 0 #0d4641,0 0 13px #38d9b580!important;
+}
+html body #root .app-shell .sidebar-nav :is(a,.owner-nav-item) :is(.owner-nav-label,strong,small){color:inherit!important;text-shadow:none!important}
+html body #root .app-shell :is(.primary-button,.secondary-button,.table-button,.home-save-settings-button){
+  box-shadow:inset 0 1px 0 #ffffff70,0 3px 0 #31596250,0 6px 12px #26495229!important;
+  transition:transform .18s ease,box-shadow .18s ease!important;
+}
+@media (hover:hover) and (pointer:fine){
+html body #root .app-shell :is(.home-module-card,.home-module-link,.admin-home-module-card,.admin-home-module-link,.admin-home-quick-card,.owner-home-favorite-chip,.quick-action-card,.sidebar-nav a,.owner-nav-item,.owner-home-sidebar-button,.admin-home-sidebar-button,[role=tab],.tab-button,.tab-btn,.subtab-button,.dashboard-period-tabs button,.settings-tabs button,.module-tabs button,.nav-tabs button,.tabs button,.subtabs button,.primary-button,.secondary-button):not(:disabled):hover,
+html body :is(.portal-card,.feature-card,[role=tab],.tab-button,.tab-btn):not(:disabled):hover{
+  transform:translateY(-2px)!important;border-color:var(--school-glow,#58c8b0)!important;
+  box-shadow:inset 0 1px 0 #ffffffa0,0 5px 0 #31596240,0 9px 19px #26495230,0 0 17px var(--school-glow,#58c8b0)!important;
+}}
+html body #root .app-shell :is(.home-module-card,.home-module-link,.admin-home-module-card,.admin-home-module-link,.admin-home-quick-card,.owner-home-favorite-chip,.quick-action-card,.sidebar-nav a,.owner-nav-item,[role=tab],.tab-button,.tab-btn,.subtab-button,.dashboard-period-tabs button,.settings-tabs button,.module-tabs button,.tabs button,.subtabs button,.primary-button,.secondary-button):not(:disabled):active,
+html body :is([role=tab],.tab-button,.tab-btn):not(:disabled):active{
+  transform:translateY(2px)!important;box-shadow:inset 0 2px 5px #274e4938,0 0 12px var(--school-glow,#58c8b0)!important;
+}
+html body #root .app-shell :is(button,a,[role=tab]):focus-visible{outline:2px solid #269e87!important;outline-offset:2px!important;}
+@media(prefers-reduced-motion:reduce){
+html body #root .app-shell :is(button,a,[role=tab],.home-module-card,.admin-home-module-card),html body :is(.portal-card,.feature-card,[role=tab]){transition:none!important;transform:none!important;}
+}
+}
