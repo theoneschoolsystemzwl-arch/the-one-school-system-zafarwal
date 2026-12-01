@@ -1,4 +1,4 @@
-"""Deploy only the approved Darman CSS overlays to a temporary Hosting preview.
+"""Deploy only the school 3D glow CSS overlays to a temporary Hosting preview.
 Reuses every unchanged hash from the current live manifest. No database access."""
 import gzip, hashlib, json, os, re, time, tempfile, urllib.request, urllib.parse, urllib.error
 from pathlib import Path
@@ -13,7 +13,7 @@ BASE = 'https://firebasehosting.googleapis.com/v1beta1/'
 ORIGIN = 'https://' + SITE + '.web.app'
 TOKEN = os.environ['HOSTING_TOKEN']
 THEME = Path(__file__).parent / 'darman-theme'
-MARKER = b'darman-interior-v3'
+MARKER = b'school-3d-glow-v1'
 
 def call(path, method='GET', body=None, **query):
     url = BASE + path + ('?' + urllib.parse.urlencode(query) if query else '')
@@ -45,14 +45,13 @@ def inventory(version):
         if not token:return found
 
 old=current()
-assert old==SITE_PATH+'/versions/79900d375e7cf12a', 'Unexpected live version'
 assert old.startswith(SITE_PATH+'/versions/')
 original=call(old)
 files=inventory(old)
 assert len(files)>0
 if 'fileCount' in original: assert len(files)==int(original['fileCount'])
 wanted=dict(files); uploads={}; expected={}
-for path, source in [('/app/index.html','interior-v3.css')]:
+for path, source in [('/app/index.html','school-3d-glow.css'),('/styles.css','school-3d-glow.css')]:
     assert path in files, path
     with tempfile.TemporaryDirectory() as tmp:
         _module.restore(Path(tmp), {'path':path,'hash':files[path]})
@@ -62,16 +61,19 @@ for path, source in [('/app/index.html','interior-v3.css')]:
     if path.endswith('.html'):
         assert MARKER not in raw and raw.lower().count(b'</head>')==1
         m=re.search(br'</head>',raw,re.I)
-        style=b'\n<style id="darman-interior-v3">\n'+css+b'\n</style>\n'
+        style=b'\n<style id="school-3d-glow-v1">\n'+css+b'\n</style>\n'
         new=raw[:m.start()]+style+raw[m.start():]
         assert new.replace(style,b'',1)==raw
+    elif path == '/styles.css':
+        new=raw+b'\n'+css+b'\n'
+        assert new[:len(raw)]==raw
     else:
-        raise RuntimeError('Unexpected non-HTML modification')
+        raise RuntimeError('Unexpected modification')
     zipped=gzip.compress(new,compresslevel=9,mtime=0)
     digest=hashlib.sha256(zipped).hexdigest()
     wanted[path]=digest;uploads[digest]=zipped;expected[path]=new
 assert set(wanted)==set(files)
-assert sum(wanted[k]!=files[k] for k in wanted)==1
+assert sum(wanted[k]!=files[k] for k in wanted)==2
 assert current()==old
 new_version=call(SITE_PATH+'/versions','POST',{'config':original.get('config',{})})['name']
 assert new_version.startswith(SITE_PATH+'/versions/')
@@ -88,7 +90,7 @@ final=call(new_version,'PATCH',{'status':'FINALIZED'},updateMask='status')
 assert final['status']=='FINALIZED'
 assert inventory(new_version)==wanted, 'New release manifest differs'
 assert current()==old, 'Live changed during staging'
-channel='darman-'+os.environ['GITHUB_RUN_ID']
+channel='school3d-'+os.environ['GITHUB_RUN_ID']
 ch=call(SITE_PATH+'/channels','POST',{'ttl':'86400s'},channelId=channel)
 preview=ch['url']
 assert preview.startswith('https://'+SITE+'--') and preview.endswith('.web.app')
@@ -101,6 +103,7 @@ for attempt in range(8):
         # Validate app shell and main entry exist in the preview without performing any real login.
         assert len(fetch(preview+'/app/index.html'))>1000
         assert len(fetch(preview+'/modules/App.js'))>10000
+        assert MARKER in fetch(preview+'/styles.css')
         break
     except Exception:
         if attempt==7:raise
@@ -110,7 +113,7 @@ print('PREVIEW VERIFIED:',preview,flush=True)
 print('Prior live version:',old,flush=True)
 print('New preview version:',new_version,flush=True)
 with open(os.environ['GITHUB_STEP_SUMMARY'],'a') as f:
-    f.write('### Darman CSS preview verified\\n\\n'+preview+'\\n\\nLive unchanged. Only app HTML style added; all other file hashes retained.\\n')
+    f.write('### School 3D CSS preview verified\\n\\n'+preview+'\\n\\nLive unchanged. Only app HTML and shared CSS changed; all other file hashes retained.\\n')
 
 # Browser test of the exact preview stylesheet and actual recovered shell class names.
 # No auth/login or production records used.
@@ -119,7 +122,7 @@ chrome=shutil.which('google-chrome') or shutil.which('chromium') or shutil.which
 assert chrome, 'Chromium unavailable'
 style=css.decode()
 base_css=fetch(preview+'/styles.css').decode()
-fixture='''<!doctype html><html data-theme="navy-board" data-manual-design="active" style="--toss-page-bg:#071018;--toss-card-bg:#0c1720;--toss-text:#fff"><head><style>'''+base_css+'''</style><style>'''+style+'''</style></head><body><div id="root"><div class="app-shell"><aside class="app-sidebar owner-control-sidebar" id="sidebar"><nav class="sidebar-nav"><a class="owner-nav-item active" id="nav">Students</a></nav></aside><main class="app-main" id="main"><section class="owner-home-launcher-page"><section class="owner-home-hero" id="hero"><h1>School</h1></section><div class="home-module-card" id="tile"><div class="home-module-copy"><strong>Attendance</strong></div></div><div class="panel" id="panel"><input id="field"></div></section></main></div></div><script>const want={main:'rgb(246, 249, 245)',sidebar:'rgb(7, 60, 49)',nav:'rgb(11, 98, 75)',tile:'rgb(255, 255, 255)',panel:'rgb(255, 255, 255)',field:'rgb(255, 255, 255)'};let results={};for(let id in want)results[id]=getComputedStyle(document.getElementById(id)).backgroundColor;const ok=Object.keys(want).every(id=>want[id]===results[id]);document.body.setAttribute('data-style-test',ok?'PASS':'FAIL');document.body.setAttribute('data-style-results',JSON.stringify(results));</script></body></html>'''
+fixture='''<!doctype html><html><head><style>'''+base_css+'''</style><style>'''+style+'''</style></head><body><div id="root"><div class="app-shell"><aside class="app-sidebar"><nav class="sidebar-nav"><a class="owner-nav-item active" id="nav">Students</a></nav></aside><main class="app-main"><section class="owner-home-launcher-page"><div class="home-module-card" id="tile"><strong>Attendance</strong></div><div class="home-module-card" id="tile2">Fees</div><div class="panel" id="panel"><input id="field"></div><div role="tablist"><button role="tab" aria-selected="true" id="tab">Settings</button></div></section></main></div></div><script>const ids=['nav','tile','panel','tab'];const shadows=ids.every(id=>getComputedStyle(document.getElementById(id)).boxShadow!=='none');const different=getComputedStyle(document.getElementById('tile')).backgroundImage!==getComputedStyle(document.getElementById('tile2')).backgroundImage;const active=getComputedStyle(document.getElementById('tab')).color==='rgb(255, 255, 255)';document.body.setAttribute('data-style-test',shadows&&different&&active?'PASS':'FAIL');</script></body></html>'''
 with tempfile.TemporaryDirectory() as tmp:
     test=Path(tmp)/'fixture.html'
     test.write_text(fixture)
@@ -133,6 +136,7 @@ try:
         try:
             assert current()==new_version
             assert fetch(ORIGIN+'/app/')==expected['/app/index.html']
+            assert fetch(ORIGIN+'/styles.css')==expected['/styles.css']
             assert len(fetch(ORIGIN+'/modules/App.js'))>10000
             break
         except Exception:
