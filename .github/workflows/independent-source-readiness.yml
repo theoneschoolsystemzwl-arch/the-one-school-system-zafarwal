@@ -1,0 +1,48 @@
+name: Old TOSS functional source read-only readiness
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/independent-source-readiness.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+  id-token: write
+jobs:
+  audit:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: google-github-actions/auth@v2
+        id: auth
+        with:
+          workload_identity_provider: projects/593201780780/locations/global/workloadIdentityPools/school-github/providers/github-main
+          service_account: school-hosting-deploy@the-one-school-system-zafarwal.iam.gserviceaccount.com
+          token_format: access_token
+      - name: Inspect source availability and rules read scope only; no writes
+        env:
+          ACCESS_TOKEN: ${{ steps.auth.outputs.access_token }}
+        run: |
+          python3 - <<'PY'
+          import json,os,urllib.request,urllib.error
+          p='the-one-school-system-zafarwal'
+          h={'Authorization':'Bearer '+os.environ['ACCESS_TOKEN'],'Content-Type':'application/json'}
+          def read(url):
+              try:
+                  with urllib.request.urlopen(urllib.request.Request(url,headers=h),timeout=25) as r:return json.load(r)
+              except urllib.error.HTTPError as e:
+                  print('Read permission/status:',e.code);return None
+          site=read('https://firebasehosting.googleapis.com/v1beta1/sites/'+p+'/releases?pageSize=1')
+          if site and site.get('releases'):
+              v=site['releases'][0]['version']['name']
+              files=read('https://firebasehosting.googleapis.com/v1beta1/'+v+'/files?pageSize=1000')
+              if files is not None: print('LIVE SOURCE FILE COUNT:',len(files.get('files',[])),'MORE:',bool(files.get('nextPageToken')))
+          for name in ('cloud.firestore','firebase.storage'):
+              rel=read('https://firebaserules.googleapis.com/v1/projects/'+p+'/releases/'+name)
+              rules=read('https://firebaserules.googleapis.com/v1/'+rel['rulesetName']) if rel else None
+              print('SOURCE RULE ACCESS:',name, rules is not None)
+          print('READ-ONLY AUDIT COMPLETE: no records or permissions changed')
+          PY
