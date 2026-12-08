@@ -1,0 +1,16 @@
+/* TOSS Master Classic · login presentation only. */
+@media screen {
+body {font-family:'Segoe UI',Roboto,Arial,sans-serif!important;background:radial-gradient(ellipse at 7% 35%,#282986,transparent 45%),radial-gradient(ellipse at 88% 61%,#223f72,transparent 48%),#100d2d!important;color:#f7f9fc!important}
+.top {background:linear-gradient(145deg,#1e2a64,#142044)!important;border-color:#4d81f4!important}
+.back {color:#abedfa!important}
+.layout {background:#142044!important;border-color:#4d81f4!important;border-radius:18px!important;box-shadow:0 12px 55px #0006!important}
+.info {background:linear-gradient(145deg,#223f72,#142044)!important;color:#f7f9fc!important}
+.info p,.heading p,.note {color:#cbd6ed!important}
+.features span {background:#1e2a64!important;border-color:#4d81f4!important}
+.card {background:#142044!important}
+.tabs button {background:#223f72!important;color:#f7f9fc!important;border-color:#4d81f4!important}
+.tabs button.active,.submit {background:#abedfa!important;color:#100d2d!important}
+.field input {background:#2c4494!important;color:#f7f9fc!important;border-color:#4d81f4!important}
+.reset {color:#abedfa!important;border-color:#4d81f4!important}
+button:focus-visible,input:focus-visible,a:focus-visible {outline:2px solid #abedfa!important;outline-offset:2px}
+}

@@ -1,0 +1,51 @@
+/* TOSS Master Classic · Aurora Blue. Old TOSS presentation only. */
+@media screen {
+html:has(#root .app-shell):is(:not([data-theme]),[data-theme="navy-board"]) {
+ --theme-bg:#100d2d!important;--theme-bg-2:#1e2a64!important;--theme-surface:#142044!important;--theme-surface-2:#1e2a64!important;
+ --theme-sidebar:#100d2d!important;--theme-sidebar-2:#223f72!important;--theme-accent:#abedfa!important;--theme-accent-2:#dac3fb!important;
+ --theme-text:#f7f9fc!important;--theme-muted:#cbd6ed!important;--theme-border:#4d81f4!important;--theme-input:#2c4494!important;--theme-soft:#223f72!important;
+ --theme-on-accent:#100d2d!important;--theme-sidebar-text:#f7f9fc!important;--theme-sidebar-muted:#cbd6ed!important;--theme-shadow:0 4px 18px #0005!important;
+}
+html body #root#root#root .app-shell {
+ --master-paper:var(--theme-bg,#100d2d);--master-surface:var(--theme-surface,#142044);--master-raised:var(--theme-surface-2,#1e2a64);
+ --master-ink:var(--theme-text,#f7f9fc);--master-accent:var(--theme-accent,#abedfa);--master-edge:var(--theme-border,#4d81f4);
+ --master-on:var(--theme-on-accent,#100d2d);--master-muted:var(--theme-muted,#cbd6ed);
+ background:var(--master-paper)!important;color:var(--master-ink)!important;
+}
+html body #root#root#root .app-shell :is(.app-main,.dashboard-content,.owner-home-launcher-page,.admin-home-launcher-page,.page-content,.module-content) {background:var(--master-paper)!important;color:var(--master-ink)!important;min-width:0}
+html body #root#root#root .app-shell :is(.app-sidebar,.app-topbar,.owner-control-sidebar,.sidebar-brand,.sidebar-footer) {background:linear-gradient(155deg,var(--theme-sidebar-2,#223f72),var(--theme-sidebar,#100d2d))!important;color:var(--theme-sidebar-text,#f7f9fc)!important;border-color:var(--master-edge)!important}
+html body #root#root#root .app-shell .sidebar-nav :is(a,.owner-nav-item,.owner-home-sidebar-button,.admin-home-sidebar-button) {background:#ffffff09!important;color:var(--theme-sidebar-text,#f7f9fc)!important;border:1px solid #ffffff24!important;border-radius:10px!important;box-shadow:none!important;text-shadow:none!important}
+html body #root#root#root .app-shell .sidebar-nav :is(a,.owner-nav-item,.owner-home-sidebar-button,.admin-home-sidebar-button):is(.active,[aria-current="page"],[aria-selected="true"]) {background:var(--master-accent)!important;color:var(--master-on)!important;border-color:var(--master-accent)!important;box-shadow:inset 3px 0 var(--theme-accent-2,#dac3fb)!important}
+html body #root#root#root .app-shell .sidebar-nav :is(a,.owner-nav-item):is(.active,[aria-current="page"]) :is(span,strong,small,svg) {color:inherit!important}
+html body #root#root#root .app-shell :is(.owner-home-hero,.admin-home-hero) {background:linear-gradient(145deg,var(--master-raised),var(--master-surface))!important;color:var(--master-ink)!important;border:1px solid var(--master-edge)!important;border-radius:15px!important;box-shadow:inset 0 1px 0 #ffffff40,0 3px 0 var(--master-edge),0 5px 12px #0003!important}
+html body #root#root#root .app-shell :is(.owner-home-hero,.admin-home-hero) :is(h1,h2,p,.section-label) {color:var(--master-ink)!important;text-shadow:none!important}
+html body #root#root#root .app-shell :is(.owner-home-command,.admin-home-command,.owner-home-favorites,.admin-home-quick-access,.owner-home-group,.admin-home-group,.panel,.form-panel,.table-panel,.role-data-card,.role-profile-card,.fee-summary-card):not([class*="print"]):not([class*="receipt"]) {background:var(--master-surface)!important;color:var(--master-ink)!important;border-color:var(--master-edge)!important;border-radius:14px!important;box-shadow:0 4px 16px #0003!important;min-width:0}
+html body #root#root#root .app-shell :is(.home-module-card,.home-module-link,.home-module-static,.admin-home-module-card,.admin-home-module-link,.admin-home-quick-card,.owner-home-favorite-chip) {background:linear-gradient(145deg,var(--master-surface),var(--master-raised))!important;color:var(--master-ink)!important;border:1px solid var(--master-edge)!important;border-radius:14px!important;box-shadow:inset 0 1px 0 #ffffff25,0 4px 14px #0004!important;min-width:0}
+html body #root#root#root .app-shell :is(.home-module-copy,.home-module-copy-no-icon,.admin-home-module-copy) :is(strong,b,h3,span,small,p) {color:var(--master-ink)!important;text-shadow:none!important;overflow-wrap:anywhere}
+html body #root#root#root .app-shell :is(.home-module-icon,.admin-home-module-icon) {background:linear-gradient(145deg,var(--master-raised),var(--master-paper))!important;color:var(--master-accent)!important;border-color:var(--master-edge)!important;border-radius:11px!important}
+html body #root#root#root .app-shell :is(.owner-home-group-head,.admin-home-group-head,.admin-home-quick-head,.page-header,.page-heading,.panel-heading) :is(h1,h2,h3,strong,p) {color:var(--master-ink)!important;text-shadow:none!important}
+html body #root#root#root .app-shell :is(.owner-home-search,.admin-home-search) {background:var(--theme-input,#2c4494)!important;color:var(--master-ink)!important;border-color:var(--master-edge)!important}
+html body #root#root#root .app-shell :is(input:not([type=checkbox]):not([type=radio]):not([type=color]):not([type=range]):not([type=hidden]),select,textarea):not([class*="print"]):not([class*="receipt"]) {background:var(--theme-input,#2c4494)!important;color:var(--master-ink)!important;border-color:var(--master-edge)!important;border-radius:9px!important;min-width:0}
+html body #root#root#root .app-shell :is(.primary-button,.home-save-settings-button):not(.danger):not([class*="delete"]) {background:var(--master-accent)!important;color:var(--master-on)!important;border-color:var(--master-edge)!important;border-radius:9px!important}
+html body #root#root#root .app-shell :is(button,a,input,select,textarea):focus-visible {outline:2px solid var(--master-accent)!important;outline-offset:2px}
+html body #root#root#root .app-shell :is(.table-panel,.data-table) th:not([style*="background"]) {background:var(--master-raised)!important;color:var(--master-ink)!important;border-color:var(--master-edge)!important}
+html body #root#root#root .app-shell :is(.responsive-table,.staff-table-wrap,.erp-table-wrap,.table-panel) {max-width:100%;overflow-x:auto}
+html[data-toss-app-view="1"] #toss-app-bottom-nav {background:var(--theme-surface,#142044)!important;border-color:var(--theme-border,#4d81f4)!important}
+html[data-toss-app-view="1"] #toss-app-bottom-nav button {color:var(--theme-text,#f7f9fc)!important}
+html[data-toss-app-view="1"] #toss-app-bottom-nav button[aria-current="page"] {background:var(--theme-accent,#abedfa)!important;color:var(--theme-on-accent,#100d2d)!important}
+html:has(#root .loading-screen) #root .loading-screen {background:radial-gradient(ellipse at 10% 0%,#282986,transparent 60%),linear-gradient(145deg,#100d2d,#142044)!important;color:#f7f9fc!important}
+}
+@media screen and (min-width:1024px) and (hover:hover) and (pointer:fine) {
+html:not([data-toss-app-view="1"]) body #root#root#root .app-shell {--master-sidebar:clamp(184px,17vw,248px)}
+html:not([data-toss-app-view="1"]) body #root#root#root .app-shell .app-sidebar {width:var(--master-sidebar)!important;max-width:var(--master-sidebar)!important}
+html:not([data-toss-app-view="1"]) body #root#root#root .app-shell .app-main {width:calc(100% - var(--master-sidebar))!important;max-width:none!important;margin-left:var(--master-sidebar)!important}
+html body #root#root#root .app-shell .app-topbar {min-height:62px!important;height:auto!important;padding:12px clamp(16px,2.1vw,36px)!important;gap:10px!important}
+html body #root#root#root .app-shell :is(.dashboard-content,.owner-home-launcher-page,.admin-home-launcher-page,.page-content,.module-content) {max-width:none!important;width:100%!important;padding:20px clamp(16px,2.1vw,36px) 32px!important;box-sizing:border-box}
+html body #root#root#root .app-shell :is(.owner-home-module-grid,.admin-home-module-grid,.admin-home-quick-grid,.owner-home-favorite-grid) {display:grid!important;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr))!important;gap:14px!important}
+html body #root#root#root .app-shell :is(.home-module-card,.admin-home-module-card,.admin-home-quick-card) {min-height:84px!important;padding:12px!important}
+}
+@media screen and (max-width:767px) {
+html body #root#root#root .app-shell :is(.owner-home-module-grid,.admin-home-module-grid,.admin-home-quick-grid,.owner-home-favorite-grid) {display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px!important}
+html body #root#root#root .app-shell :is(.home-module-card,.admin-home-module-card,.admin-home-quick-card,.home-module-link) {min-width:0!important;padding:9px!important;min-height:74px!important}
+html body #root#root#root .app-shell :is(.owner-home-hero,.admin-home-hero) {min-height:0!important;padding:12px!important}
+}
