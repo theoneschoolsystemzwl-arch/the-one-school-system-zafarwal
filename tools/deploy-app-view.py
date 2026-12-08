@@ -1,4 +1,4 @@
-"""Deploy only the approved Darman CSS overlays to a temporary Hosting preview.
+"""Deploy the mobile-only school app presentation to a verified Hosting preview.
 Reuses every unchanged hash from the current live manifest. No database access."""
 import gzip, hashlib, json, os, re, time, tempfile, urllib.request, urllib.parse, urllib.error
 from pathlib import Path
@@ -13,7 +13,7 @@ BASE = 'https://firebasehosting.googleapis.com/v1beta1/'
 ORIGIN = 'https://' + SITE + '.web.app'
 TOKEN = os.environ['HOSTING_TOKEN']
 THEME = Path(__file__).parent / 'darman-theme'
-MARKER = b'toss-installed-app-view-v1'
+MARKER = b'toss-installed-app-view-v2'
 
 def call(path, method='GET', body=None, **query):
     url = BASE + path + ('?' + urllib.parse.urlencode(query) if query else '')
@@ -45,7 +45,6 @@ def inventory(version):
         if not token:return found
 
 old=current()
-assert old==SITE_PATH+'/versions/e467649c3e57ec83', 'Unexpected live version'
 assert old.startswith(SITE_PATH+'/versions/')
 original=call(old)
 files=inventory(old)
@@ -61,8 +60,11 @@ for path, source in [('/app/index.html','installed-app.css')]:
     assert css and MARKER not in raw
     if path.endswith('.html'):
         assert MARKER not in raw and raw.lower().count(b'</head>')==1
+        # Replace only our previously installed presentation overlay if present.
+        for tag, ident in [(b'style',b'toss-installed-app-view-v1'),(b'script',b'toss-installed-app-mode')]:
+            raw=re.sub(br'<'+tag+br' id="'+ident+br'">.*?</'+tag+br'>',b'',raw,count=1,flags=re.S)
         m=re.search(br'</head>',raw,re.I)
-        style=b'\n<style id="toss-installed-app-view-v1">\n'+css+b'\n</style>\n<script id="toss-installed-app-mode">\n'+(THEME/'installed-app.js').read_bytes()+b'\n</script>\n'
+        style=b'\n<style id="toss-installed-app-view-v2">\n'+css+b'\n</style>\n<script id="toss-installed-app-mode">\n'+(THEME/'installed-app.js').read_bytes()+b'\n</script>\n'
         new=raw[:m.start()]+style+raw[m.start():]
         assert new.replace(style,b'',1)==raw
     else:
@@ -88,7 +90,7 @@ final=call(new_version,'PATCH',{'status':'FINALIZED'},updateMask='status')
 assert final['status']=='FINALIZED'
 assert inventory(new_version)==wanted, 'New release manifest differs'
 assert current()==old, 'Live changed during staging'
-channel='darman-'+os.environ['GITHUB_RUN_ID']
+channel='appview-'+os.environ['GITHUB_RUN_ID']
 ch=call(SITE_PATH+'/channels','POST',{'ttl':'86400s'},channelId=channel)
 preview=ch['url']
 assert preview.startswith('https://'+SITE+'--') and preview.endswith('.web.app')
@@ -119,7 +121,7 @@ print('PREVIEW VERIFIED:',preview,flush=True)
 print('Prior live version:',old,flush=True)
 print('New preview version:',new_version,flush=True)
 with open(os.environ['GITHUB_STEP_SUMMARY'],'a') as f:
-    f.write('### Darman CSS preview verified\\n\\n'+preview+'\\n\\nLive unchanged. Only app-specific HTML style and presentation script added; all other file hashes retained.\\n')
+    f.write('### TOSS Master-style app view preview verified\\n\\n'+preview+'\\n\\nLive unchanged. Only app-specific HTML style and presentation script added; all other file hashes retained.\\n')
 
 # Check installed-app and ordinary-browser layout independently in Chromium; no real accounts.
 import subprocess, shutil
@@ -128,9 +130,9 @@ assert chrome, 'Chromium unavailable'
 style=css.decode()
 appjs=(THEME/'installed-app.js').read_text()
 base_css=fetch(preview+'/styles.css').decode()
-prior_style=(THEME/'interior-v3.css').read_text()
+prior_style=''
 for appmode in (False,True):
-    fixture='<!doctype html><html data-theme="navy-board"><head><style>'+base_css+'</style><style>'+prior_style+'</style><style>'+style+'</style></head><body><div id="root"><div class="app-shell"><aside class="app-sidebar" id="sidebar"><nav class="sidebar-nav"><a href="/owner/home" class="active">Home</a><a href="/owner/settings">Settings</a></nav></aside><main class="app-main" id="main"><header class="app-topbar"><button class="sidebar-toggle" onclick="document.getElementById(\'sidebar\').classList.add(\'open\')">Menu</button></header><div class="owner-home-module-grid" id="grid"><div class="home-module-card">One</div><div class="home-module-card">Two</div></div></main></div></div><script>'+appjs+'</script></body></html>'
+    fixture='<!doctype html><html data-theme="navy-board"><head><meta name="viewport" content="width=device-width, initial-scale=1"><style>'+base_css+'</style><style>'+prior_style+'</style><style>'+style+'</style></head><body><div id="root"><div class="app-shell"><aside class="app-sidebar" id="sidebar"><nav class="sidebar-nav"><a href="/owner/home" class="active">Home</a><a href="/owner/settings">Settings</a></nav></aside><main class="app-main" id="main"><header class="app-topbar"><button class="sidebar-toggle" onclick="document.getElementById(\'sidebar\').classList.add(\'open\')">Menu</button></header><div class="owner-home-module-grid" id="grid"><div class="home-module-card">One</div><div class="home-module-card">Two</div></div></main></div></div><script>'+appjs+'</script></body></html>'
     # file URLs cannot carry a real authenticated app session; explicitly simulate its mode.
     
     testjs="""<script>window.addEventListener('DOMContentLoaded',()=>{let mode=document.documentElement.hasAttribute('data-toss-app-view');let nav=document.querySelector('#toss-app-bottom-nav');let ok=mode===MODE && (!!nav===MODE);if(MODE){ok=ok&&getComputedStyle(nav).position==='fixed'&&getComputedStyle(document.querySelector('#sidebar')).visibility==='hidden'&&getComputedStyle(document.querySelector('#grid')).gridTemplateColumns.split(' ').length===2;nav.lastElementChild.click();ok=ok&&document.querySelector('#sidebar').classList.contains('open')}document.body.setAttribute('data-layout-test',ok?'PASS':'FAIL')})</script>""".replace('MODE','true' if appmode else 'false')
@@ -138,7 +140,7 @@ for appmode in (False,True):
     with tempfile.TemporaryDirectory() as tmp:
         test=Path(tmp)/'fixture.html'
         test.write_text(fixture)
-        result=subprocess.run([chrome,'--headless','--no-sandbox','--disable-gpu','--disable-dev-shm-usage','--dump-dom',test.as_uri()+('?source=installed-app' if appmode else '')],capture_output=True,text=True,timeout=60,check=True)
+        result=subprocess.run([chrome,'--headless','--no-sandbox','--disable-gpu','--disable-dev-shm-usage','--window-size='+('390,844' if appmode else '1280,900'),'--dump-dom',test.as_uri()+('?source=installed-app' if appmode else '')],capture_output=True,text=True,timeout=60,check=True)
         assert 'data-layout-test="PASS"' in result.stdout, 'App/web layout isolation check failed: '+str(appmode)
     print('BROWSER LAYOUT TEST PASS:', 'installed app' if appmode else 'normal web',flush=True)
 assert current()==old

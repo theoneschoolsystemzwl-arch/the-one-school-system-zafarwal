@@ -1,12 +1,12 @@
-/* TOSS installed app only — Durood mobile navigation pattern; no web browser overrides. */
+/* TOSS installed app only — TOSS Master-style compact mobile navigation; no web browser overrides. */
 @media screen {
-html[data-toss-app-view="1"]{color-scheme:light;--school-app-nav:64px}
-html[data-toss-app-view="1"] #root .app-shell{display:block!important;min-height:100dvh;background:#f6f9f5!important}
-html[data-toss-app-view="1"] #root .app-shell .app-main{width:100%!important;max-width:100%!important;min-width:0!important;margin:0!important;padding-bottom:calc(76px + env(safe-area-inset-bottom))!important}
-html[data-toss-app-view="1"] #root .app-shell .app-sidebar{position:fixed!important;top:0!important;bottom:0!important;left:0!important;width:min(88vw,340px)!important;max-width:100%!important;z-index:1100!important;border-radius:0 18px 18px 0!important;transform:translateX(-110%)!important;visibility:hidden;transition:transform .2s ease,visibility .2s}
+html[data-toss-app-view="1"]{--school-app-nav:64px}
+html[data-toss-app-view="1"] #root .app-shell{display:block!important;min-height:100dvh;background:var(--theme-bg,#f4f7fb)!important}
+html[data-toss-app-view="1"] #root .app-shell .app-main{width:100%!important;max-width:100%!important;min-width:0!important;margin:0!important;padding-bottom:calc(82px + env(safe-area-inset-bottom))!important}
+html[data-toss-app-view="1"] #root .app-shell .app-sidebar{position:fixed!important;top:0!important;bottom:0!important;left:0!important;width:min(88vw,340px)!important;max-width:100%!important;z-index:1100!important;border-radius:0 18px 18px 0!important;transform:translateX(-110%)!important;visibility:hidden;overflow:auto;transition:transform .2s ease,visibility .2s}
 html[data-toss-app-view="1"] #root .app-shell .app-sidebar.open{transform:translateX(0)!important;visibility:visible}
 html[data-toss-app-view="1"] #root .app-shell .sidebar-close,html[data-toss-app-view="1"] #root .app-shell .sidebar-toggle{display:grid!important;place-items:center;flex-shrink:0}
-html[data-toss-app-view="1"] #root .app-shell .app-topbar{position:sticky!important;top:0!important;z-index:30!important;display:flex!important;flex-wrap:wrap!important;gap:8px!important;align-items:center!important;min-height:0!important;height:auto!important;padding:10px 12px!important;padding-top:max(10px,env(safe-area-inset-top))!important;border-bottom:2px solid #dfb84e!important;background:#0b624b!important}
+html[data-toss-app-view="1"] #root .app-shell .app-topbar{position:sticky!important;top:0!important;z-index:30!important;display:flex!important;flex-wrap:wrap!important;gap:8px!important;align-items:center!important;min-height:0!important;height:auto!important;padding:10px 12px!important;padding-top:max(10px,env(safe-area-inset-top))!important;border-bottom:1px solid var(--theme-border,#dce4ef)!important;background:var(--theme-sidebar,#10274a)!important;color:var(--theme-sidebar-text,#fff)!important}
 html[data-toss-app-view="1"] #root .app-shell .app-topbar>div:nth-child(2){flex:1;min-width:0}
 html[data-toss-app-view="1"] #root .app-shell .app-topbar .topbar-actions{flex:1 1 100%;display:flex!important;flex-wrap:wrap!important;gap:6px!important;min-width:0;justify-content:flex-start!important}
 html[data-toss-app-view="1"] #root .app-shell .app-topbar .topbar-actions>*{max-width:100%;min-width:0}
@@ -21,11 +21,29 @@ html[data-toss-app-view="1"] #root .app-shell :is(.panel,.form-panel,.table-pane
 html[data-toss-app-view="1"] #root .app-shell :is(.dashboard-panels,.editor-layout,.form-grid.two-columns){grid-template-columns:minmax(0,1fr)!important;gap:10px!important}
 html[data-toss-app-view="1"] #root .app-shell .table-panel{overflow-x:auto}
 html[data-toss-app-view="1"] #root .app-shell :is(.primary-button,.secondary-button,.table-button){min-height:42px}
-html[data-toss-app-view="1"] #toss-app-bottom-nav{position:fixed;z-index:90;bottom:0;left:0;right:0;background:#fff;border-top:1px solid #d6e5d9;box-shadow:0 -6px 26px #123d2612;padding:5px 5px max(6px,env(safe-area-inset-bottom));display:flex;justify-content:center;gap:3px;box-sizing:border-box}
+/* Preserve existing theme and role-specific content; only rearrange established containers. */
+html[data-toss-app-view="1"] #root .app-main :is(.dashboard-grid,.role-detail-grid,.role-event-grid,.analytics-main-grid,.dashboard-status-panels,.parent-grid,.staff-record-grid,.admission-record-grid){grid-template-columns:minmax(0,1fr)!important;gap:10px!important;min-width:0}
+html[data-toss-app-view="1"] #root .app-main :is(.role-metric-grid,.role-mini-stat-grid,.metric-grid,.analytics-stat-grid,.school-pulse-grid,.attendance-insight-metrics){grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px!important}
+html[data-toss-app-view="1"] #root .app-main :is(.form-grid,.staff-form-grid,.staff-form-grid-four,.staff-form-grid-two,.admission-grid){grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px!important;min-width:0}
+html[data-toss-app-view="1"] #root .app-main :is(.form-grid,.staff-form-grid,.admission-grid)>*{min-width:0;max-width:100%}
+html[data-toss-app-view="1"] #root .app-main :is(input:not([type=checkbox]):not([type=radio]),select,textarea){max-width:100%;min-width:0;font-size:16px}
+html[data-toss-app-view="1"] #root .app-main :is(.responsive-table,.staff-table-wrap,.erp-table-wrap,.table-panel){max-width:100%;overflow-x:auto;overscroll-behavior-inline:contain}
+html[data-toss-app-view="1"] #root .app-main :is(.panel,.role-data-card,.role-profile-card,.home-module-card,.admin-home-module-card,.fee-summary-card){min-width:0;max-width:100%;border-radius:15px!important}
+html[data-toss-app-view="1"] #root .app-main :is(.panel-heading,.role-card-heading){flex-wrap:wrap;gap:8px}
+html[data-toss-app-view="1"] #root .app-main :is(.panel,.form-panel,.role-data-card){padding:12px!important}
+html[data-toss-app-view="1"] #root .app-shell :is(.sidebar-toggle,.sidebar-close){min-width:44px;min-height:44px}
+html[data-toss-app-view="1"] #root .app-main :is(.home-module-card,.admin-home-module-card,.home-module-link,.admin-home-module-link){min-height:76px}
+html[data-toss-app-view="1"] #root .app-main :is(.modal-card,[role=dialog]){max-width:calc(100vw - 20px)!important;max-height:calc(100dvh - 24px);overflow:auto}
+@media(max-width:360px){
+html[data-toss-app-view="1"] #root .app-main :is(.form-grid,.staff-form-grid,.staff-form-grid-four,.staff-form-grid-two,.admission-grid){grid-template-columns:minmax(0,1fr)!important}
+}
+@media(prefers-reduced-motion:reduce){html[data-toss-app-view="1"] #root .app-sidebar{transition:none!important}}
+
+html[data-toss-app-view="1"] #toss-app-bottom-nav{position:fixed;z-index:90;bottom:0;left:0;right:0;background:var(--theme-surface,#fff);border-top:1px solid var(--theme-border,#dce4ef);box-shadow:0 -6px 26px #123d2612;padding:5px 5px max(6px,env(safe-area-inset-bottom));display:flex;justify-content:center;gap:3px;box-sizing:border-box}
 html[data-toss-app-view="1"] #toss-app-bottom-nav[hidden]{display:none!important}
-html[data-toss-app-view="1"] #toss-app-bottom-nav button{flex:1;max-width:140px;min-width:0;min-height:49px;display:grid;justify-items:center;align-content:center;gap:2px;border:0;border-radius:11px;background:transparent;color:#526a76;font:700 12px/1.15 system-ui,sans-serif;padding:4px 2px;cursor:pointer}
+html[data-toss-app-view="1"] #toss-app-bottom-nav button{flex:1;max-width:140px;min-width:0;min-height:49px;display:grid;justify-items:center;align-content:center;gap:2px;border:0;border-radius:11px;background:transparent;color:var(--theme-text,#14213d);font:700 12px/1.15 system-ui,sans-serif;padding:4px 2px;cursor:pointer}
 html[data-toss-app-view="1"] #toss-app-bottom-nav button span{font-size:20px;line-height:1}
-html[data-toss-app-view="1"] #toss-app-bottom-nav button:is([aria-current=page],:focus-visible,:hover){background:#e7f5ee;color:#0b624b;outline-color:#dfb84e}
+html[data-toss-app-view="1"] #toss-app-bottom-nav button:is([aria-current=page],:focus-visible,:hover){background:var(--theme-soft,#e5f3eb);color:var(--theme-text,#10233e);outline-color:var(--theme-accent,#1769ff)}
 html[data-toss-app-view="1"] #toss-app-bottom-nav button[hidden]{display:none!important}
 html[data-toss-app-view="1"]:has(#root .app-sidebar.open) #toss-app-bottom-nav{z-index:20}
 }
